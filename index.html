@@ -787,6 +787,23 @@ html[dir="ltr"] .lucide-arrow-right{transform:scaleX(-1)}
 #page-home .mode-tab .coin-ico{width:22px;height:22px}
 .px-ui{width:1em;height:1em;flex-shrink:0}
 .px-ui.icon-sm{width:17px;height:17px}.px-ui.icon-md{width:21px;height:21px}.px-ui.icon-lg{width:25px;height:25px}
+/* صور المودات على الكروت كاملة بدون قص */
+.mod-card .mod-thumb{height:auto;min-height:140px}
+.mod-card .mod-thumb>img,.mod-card .mod-thumb>video{width:100%!important;height:auto!important;max-height:340px;object-fit:contain!important}
+/* زر التنسيق العائم بمحرّر الوصف */
+#fmtFab,#fmtList,#fmtColors{display:none;position:fixed;z-index:45;inset-inline-end:14px}
+body:has(#page-upload.active) #fmtFab{display:flex}
+#fmtFab,#fmtList button{width:46px;height:46px;border:2px solid #000;border-radius:8px;background:var(--gray-btn);color:var(--gray-btn-text);align-items:center;justify-content:center;font:700 18px var(--font);cursor:pointer;flex-shrink:0}
+#fmtFab{bottom:calc(140px + env(safe-area-inset-bottom,0px));background:var(--green);color:#fff}
+#fmtList{bottom:calc(192px + env(safe-area-inset-bottom,0px));flex-direction:column;gap:6px;max-height:calc(100vh - 340px);overflow-y:auto}
+#fmtList button{display:flex}
+#fmtList button.rte-active{background:var(--green);color:#fff}
+#fmtColors{bottom:calc(140px + env(safe-area-inset-bottom,0px));inset-inline-end:68px;max-width:calc(100vw - 84px);overflow-x:auto;gap:8px;padding:8px;background:var(--panel-2);border:2px solid #000;border-radius:8px}
+#fmtColors button{width:32px;height:32px;border-radius:50%;border:2px solid #000;flex-shrink:0;cursor:pointer}
+body:has(#page-upload.active) #fmtList.open,body:has(#page-upload.active) #fmtColors.open{display:flex}
+/* شريط التنسيق العلوي مخفي، والتنسيق من زر Aa */
+#rteToolbar{display:none!important}
+#upDesc{border-radius:var(--radius)}
 </style>
 </head>
 <body>
@@ -2886,6 +2903,31 @@ document.addEventListener('DOMContentLoaded',()=>{
   up.onclick=()=>scrollTo({top:0,behavior:'smooth'}); document.body.appendChild(up);
   addEventListener('scroll',()=>up.style.display=scrollY>600?'flex':'none',{passive:true});
 });
+document.addEventListener('DOMContentLoaded',()=>{
+  const ed=document.getElementById('upDesc'), bar=document.getElementById('rteToolbar');
+  let saved=null;
+  document.addEventListener('selectionchange',()=>{ const g=getSelection(); if(g.rangeCount && ed.contains(g.anchorNode)) saved=g.getRangeAt(0).cloneRange(); });
+  const restore=()=>{ ed.focus({preventScroll:true}); if(saved){ const g=getSelection(); g.removeAllRanges(); g.addRange(saved); } };
+  const make=(tag,id)=>{ const el=document.createElement(tag); el.id=id; document.body.appendChild(el); el.addEventListener('pointerdown',e=>e.preventDefault()); el.addEventListener('mousedown',e=>e.preventDefault()); return el; };
+  const colors=make('div','fmtColors'), list=make('div','fmtList'), fab=make('button','fmtFab');
+  fab.type='button'; fab.textContent='Aa'; fab.title='تنسيق الخط';
+  ['#ffffff','#c6c6c6','#8a8a8a','#000000','#ff5c5c','#e02424','#ff8a3d','#ffcf4d','#fff176','#57d675','#2e9e44','#4fd8e0','#6fa8ff','#2f6fe0','#b98cff','#8b4fd8','#ff7ac6','#e0408f','#a86b3c'].forEach(c=>{
+    const b=document.createElement('button'); b.type='button'; b.style.background=c; b.title=c;
+    b.onclick=()=>{ restore(); rteColorCmd(c); colors.classList.remove('open'); };
+    colors.appendChild(b);
+  });
+  const build=()=>{
+    list.replaceChildren(...[...bar.querySelectorAll('.rte-btn')].map(src=>{
+      const b=document.createElement('button'); b.type='button'; b.innerHTML=src.innerHTML; b.title=src.title; b.className=src.classList.contains('rte-active')?'rte-active':'';
+      b.onclick=()=>{ restore(); colors.classList.remove('open'); src.click(); setTimeout(build,0); };
+      return b;
+    }));
+    const pal=document.createElement('button'); pal.type='button'; pal.title='لون الخط'; pal.textContent='🎨';
+    pal.onclick=()=>colors.classList.toggle('open');
+    list.prepend(pal);
+  };
+  fab.onclick=()=>{ const open=!list.classList.contains('open'); if(open) build(); list.classList.toggle('open',open); colors.classList.remove('open'); };
+});
 async function doSearch(){
   currentSearchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
   pageLatest = 1;
@@ -3332,6 +3374,8 @@ document.getElementById('reqImage') && document.getElementById('reqImage').addEv
 function sanitizeFileName(name){ return name.replace(/[^a-zA-Z0-9._-]/g,'_'); }
 
 function resizeImageFile(file, maxDim = 1280, quality = 0.8){
+  // ضغط GIF بيحوله لصورة ثابتة، فبنرفعه متل ما هو
+  if(file.type === 'image/gif') return Promise.resolve(file);
   return new Promise((resolve, reject)=>{
     const img = new Image();
     const url = URL.createObjectURL(file);
