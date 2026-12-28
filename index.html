@@ -790,20 +790,43 @@ html[dir="ltr"] .lucide-arrow-right{transform:scaleX(-1)}
 /* صور المودات على الكروت كاملة بدون قص */
 .mod-card .mod-thumb{height:auto;min-height:140px}
 .mod-card .mod-thumb>img,.mod-card .mod-thumb>video{width:100%!important;height:auto!important;max-height:340px;object-fit:contain!important}
-/* زر التنسيق العائم بمحرّر الوصف */
-#fmtFab,#fmtList,#fmtColors{display:none;position:fixed;z-index:45;inset-inline-end:14px}
+/* لوحة التنسيق بمحرّر الوصف */
+#fmtFab,#fmtList,#fmtColors{display:none;position:fixed;box-sizing:border-box}
+#fmtFab{z-index:75;inset-inline-end:12px;bottom:calc(var(--fmt-b,140px) + env(safe-area-inset-bottom,0px));width:50px;height:50px;align-items:center;justify-content:center;border:2px solid #000;border-radius:14px;background:var(--green);color:#fff;font:800 18px var(--font);cursor:pointer;box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,0,0,.25),0 6px 16px rgba(0,0,0,.45)}
 body:has(#page-upload.active) #fmtFab{display:flex}
-#fmtFab,#fmtList button{width:46px;height:46px;border:2px solid #000;border-radius:8px;background:var(--gray-btn);color:var(--gray-btn-text);align-items:center;justify-content:center;font:700 18px var(--font);cursor:pointer;flex-shrink:0}
-#fmtFab{bottom:calc(140px + env(safe-area-inset-bottom,0px));background:var(--green);color:#fff}
-#fmtList{bottom:calc(192px + env(safe-area-inset-bottom,0px));flex-direction:column;gap:6px;max-height:calc(100vh - 340px);overflow-y:auto}
-#fmtList button{display:flex}
-#fmtList button.rte-active{background:var(--green);color:#fff}
-#fmtColors{bottom:calc(140px + env(safe-area-inset-bottom,0px));inset-inline-end:68px;max-width:calc(100vw - 84px);overflow-x:auto;gap:8px;padding:8px;background:var(--panel-2);border:2px solid #000;border-radius:8px}
-#fmtColors button{width:32px;height:32px;border-radius:50%;border:2px solid #000;flex-shrink:0;cursor:pointer}
-body:has(#page-upload.active) #fmtList.open,body:has(#page-upload.active) #fmtColors.open{display:flex}
-/* شريط التنسيق العلوي مخفي، والتنسيق من زر Aa */
+#fmtList,#fmtColors{z-index:74;background:rgba(36,36,38,.97);border:1px solid #000;border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);padding:6px;gap:4px;animation:fmtIn .14s ease-out}
+#fmtList{inset-inline-end:12px;bottom:calc(var(--fmt-b,140px) + 60px + env(safe-area-inset-bottom,0px));width:180px;flex-direction:column;overflow-y:auto;max-height:var(--fmt-max,420px);padding:8px;gap:0;scrollbar-width:none}
+#fmtList .grp{display:flex;gap:4px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.09);flex-shrink:0}
+#fmtList .grp:first-child{padding-top:0}#fmtList .grp:last-child{border-bottom:0;padding-bottom:0}
+#fmtList button{flex:1;min-width:0;height:40px;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:10px;background:transparent;color:#eee;font:600 14px var(--font);cursor:pointer;padding:0;transition:background .12s,transform .08s}
+#fmtList button.row{justify-content:flex-start;padding:0 10px}
+#fmtList button:active{transform:scale(.94);background:rgba(255,255,255,.14)}
+#fmtList button.rte-active,#fmtList button.pal-on{background:var(--green);color:#fff}
+#fmtList .pal-dot{width:18px;height:18px;border-radius:50%;border:2px solid #fff;background:var(--pal,conic-gradient(#ff5c5c,#ffcf4d,#57d675,#4fd8e0,#6fa8ff,#b98cff,#ff5c5c));flex-shrink:0}
+#fmtColors{grid-template-columns:repeat(var(--fmt-cols,4),28px);gap:8px;padding:10px}
+#fmtColors button{width:28px;height:28px;padding:0;border:2px solid rgba(255,255,255,.18);border-radius:50%;cursor:pointer;box-shadow:0 0 0 1px #000}
+body:has(#page-upload.active) #fmtList.open{display:flex}
+body:has(#page-upload.active) #fmtColors.open{display:grid}
+@keyframes fmtIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body:has(#page-upload.active):has(#fmtList.open) #toTop,body.kb-open #toTop{display:none!important}
+body.kb-open:has(#page-upload.active) .bottom-nav{display:none!important}
 #rteToolbar{display:none!important}
 #upDesc{border-radius:var(--radius)}
+body.kb-open #fmtList{padding:6px}
+body.kb-open #fmtList button{height:32px}
+body.kb-open #fmtList .grp{padding:3px 0}
+/* لمسة الشكل: بلاطات بحواف ماين كرافت ناعمة */
+#fmtList,#fmtColors{background:linear-gradient(180deg,#3a3a3d,#252527);border:2px solid #000;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 14px 34px rgba(0,0,0,.6)}
+#fmtList{padding:9px}
+#fmtList .grp,body.kb-open #fmtList .grp{border:0;gap:5px;padding:0 0 5px}
+#fmtList .grp:last-child,body.kb-open #fmtList .grp:last-child{padding-bottom:0}
+#fmtList button{background:linear-gradient(180deg,#55555a,#47474b);color:#fff;border-radius:9px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -3px 0 rgba(0,0,0,.28),0 0 0 1px #111}
+#fmtList button.row{justify-content:center;padding:0 6px;gap:7px}
+#fmtList button:active{background:#5d5d63;box-shadow:inset 0 2px 4px rgba(0,0,0,.45),0 0 0 1px #111}
+#fmtList button.rte-active,#fmtList button.pal-on{background:linear-gradient(180deg,#62ae42,#468a2b)}
+#fmtColors button{border:0;border-radius:8px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.28),0 0 0 2px #111;transition:transform .1s}
+#fmtColors button:active{transform:scale(1.18)}
+#fmtFab{border-radius:16px;background:linear-gradient(180deg,#66b545,#3f7f27)}
 </style>
 </head>
 <body>
@@ -2913,20 +2936,57 @@ document.addEventListener('DOMContentLoaded',()=>{
   fab.type='button'; fab.textContent='Aa'; fab.title='تنسيق الخط';
   ['#ffffff','#c6c6c6','#8a8a8a','#000000','#ff5c5c','#e02424','#ff8a3d','#ffcf4d','#fff176','#57d675','#2e9e44','#4fd8e0','#6fa8ff','#2f6fe0','#b98cff','#8b4fd8','#ff7ac6','#e0408f','#a86b3c'].forEach(c=>{
     const b=document.createElement('button'); b.type='button'; b.style.background=c; b.title=c;
-    b.onclick=()=>{ restore(); rteColorCmd(c); colors.classList.remove('open'); };
+    b.onclick=()=>{ restore(); rteColorCmd(c); colors.classList.remove('open'); list.style.setProperty('--pal',c); list.querySelector('.pal')?.classList.remove('pal-on'); };
     colors.appendChild(b);
   });
   const build=()=>{
-    list.replaceChildren(...[...bar.querySelectorAll('.rte-btn')].map(src=>{
-      const b=document.createElement('button'); b.type='button'; b.innerHTML=src.innerHTML; b.title=src.title; b.className=src.classList.contains('rte-active')?'rte-active':'';
-      b.onclick=()=>{ restore(); colors.classList.remove('open'); src.click(); setTimeout(build,0); };
+    const src=c=>bar.querySelector('[data-cmd="'+c+'"]');
+    const item=(cmd,label)=>{
+      const from=src(cmd), b=document.createElement('button'); b.type='button';
+      b.innerHTML=from.innerHTML+(label?'<span>'+ss(label)+'</span>':''); b.title=from.title;
+      if(label) b.classList.add('row');
+      if(from.classList.contains('rte-active')) b.classList.add('rte-active');
+      b.onclick=()=>{ restore(); colors.classList.remove('open'); from.click(); setTimeout(build,0); };
       return b;
-    }));
-    const pal=document.createElement('button'); pal.type='button'; pal.title='لون الخط'; pal.textContent='🎨';
+    };
+    const group=(...items)=>{ const d=document.createElement('div'); d.className='grp'; d.append(...items); return d; };
+    const pal=document.createElement('button'); pal.type='button'; pal.className='pal row'; pal.title=ss('لون الخط');
+    pal.innerHTML='<span class="pal-dot"></span><span>'+ss('لون الخط')+'</span>';
     pal.onclick=()=>colors.classList.toggle('open');
-    list.prepend(pal);
+    list.replaceChildren(
+      group(item('bold'),item('italic'),item('underline'),item('strikeThrough')),
+      group(item('justifyRight'),item('justifyCenter'),item('justifyLeft')),
+      group(pal),
+      group(item('insertUnorderedList'),item('insertOrderedList')),
+      group(item('insertImage','صورة'),item('createLink','رابط')));
   };
-  fab.onclick=()=>{ const open=!list.classList.contains('open'); if(open) build(); list.classList.toggle('open',open); colors.classList.remove('open'); };
+  const vv=window.visualViewport;
+  let tallest=0;
+  // مكان اللوحة حسب المساحة الظاهرة، حتى ما يخرب لما يطلع الكيبورد
+  const place=()=>{
+    const h=vv?vv.height:innerHeight, hidden=vv?Math.max(0,innerHeight-vv.height-vv.offsetTop):0;
+    tallest=Math.max(tallest,innerHeight);
+    const kb=tallest-h>150; document.body.classList.toggle('kb-open',kb);
+    const base=kb?hidden+10:140; document.body.style.setProperty('--fmt-b',base+'px');
+    const head=document.querySelector('header');
+    const top=Math.max(0,head?head.getBoundingClientRect().bottom:0);
+    const room=h-top-(kb?10:140)-58-20;
+    list.style.setProperty('--fmt-max', Math.max(150,room)+'px');
+    if(!colors.classList.contains('open')) return;
+    const pal=list.querySelector('.pal'); if(!pal) return;
+    const l=list.getBoundingClientRect(), p=pal.getBoundingClientRect(), rtl=getComputedStyle(list).direction==='rtl';
+    const space=(rtl?innerWidth-l.right:l.left)-16;
+    const cols=Math.max(3,Math.min(room<230?7:4,Math.floor((space-18)/36)));
+    colors.style.setProperty('--fmt-cols',cols);
+    // جنب زر الألوان بالزبط
+    if(rtl){ colors.style.left=(l.right+8)+'px'; colors.style.right='auto'; }
+    else { colors.style.right=(innerWidth-l.left+8)+'px'; colors.style.left='auto'; }
+    colors.style.top=Math.max(top+6,Math.min(p.top-4,(vv?vv.offsetTop:0)+h-colors.offsetHeight-8))+'px';
+  };
+  fab.onclick=()=>{ const open=!list.classList.contains('open'); if(open) build(); list.classList.toggle('open',open); colors.classList.remove('open'); fab.textContent=open?'✕':'Aa'; place(); };
+  list.addEventListener('click',()=>setTimeout(()=>{ const on=colors.classList.contains('open'); list.querySelector('.pal')?.classList.toggle('pal-on',on); place(); },10));
+  (vv||window).addEventListener('resize',place); vv&&vv.addEventListener('scroll',place);
+  addEventListener('resize',place); place();
 });
 async function doSearch(){
   currentSearchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
