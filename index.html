@@ -32,7 +32,7 @@
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
 /* ================= MINECRAFT PIXEL FONT (English) ================= */
@@ -764,9 +764,29 @@ footer .fnote{font-weight:800;font-size:15.5px;color:var(--green-light);margin-b
 .search-filters-panel{max-height:65vh;overflow-y:auto}
 .search-filters-panel select.as-chips{display:none}
 .opt-row{display:flex;flex-wrap:wrap;gap:2px;background:#000;border:2px solid #000;margin:2px 0 10px}
-.opt-row button{flex:1 1 auto;min-height:38px;padding:6px 8px;border:0;cursor:pointer;font:700 13px/1.3 inherit;font-family:inherit;background:#4a4a4c;color:#e4e4e4;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
-.opt-row button.on{background:var(--green);color:#fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.18),inset 0 -3px 0 rgba(0,0,0,.3)}
 .search-filters-panel .mc-btn{min-height:0;padding:10px 14px;font-size:14px}
+body:has(#page-home.active) .back-btn{display:none}
+html[dir="ltr"] .lucide-arrow-right{transform:scaleX(-1)}
+#toTop{width:46px;height:46px;padding:0;border:2px solid #000;border-radius:8px;background:var(--green);color:#fff;box-shadow:inset 0 3px 0 rgba(255,255,255,.2),inset 0 -4px 0 rgba(0,0,0,.3);align-items:center;justify-content:center}
+.card-tags .chip{padding:3px 9px;font-size:13px;border:1px solid var(--green);color:var(--green-light);border-radius:6px}
+#page-home .hotbar{margin-top:14px}
+/* زر الفلاتر ما يختفي لما ينضغط */
+#searchFilterToggle,#searchFilterToggle:hover,#searchFilterToggle:active{background:#242426!important;color:#fff!important}
+.search-filters-panel>*:not(.opt-row){display:none!important}
+.search-filters-panel{padding:12px}
+.search-filters-panel .opt-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:none;border:0;margin:0;padding:4px}
+.search-filters-panel .opt-row .mode-tab{font-family:var(--font);font-size:15px;min-height:52px;cursor:pointer}
+/* أزرار الأقسام أكبر وبعرض الصفحة */
+#page-home .hotbar{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;box-sizing:border-box;padding:4px;overflow:visible}
+#page-home .hotbar .cat-chip{width:auto;min-width:0;height:62px;min-height:0;box-sizing:border-box;font-size:11px;padding:4px 2px;aspect-ratio:auto;justify-content:center;gap:3px}
+#page-home .hotbar .cat-chip svg{width:19px;height:19px}
+#page-home .hotbar{margin:14px 0 0;max-width:100%;justify-content:stretch}
+#page-home .hotbar-wrap{margin-inline:0;padding-inline:0;width:100%}
+.px-ico{width:22px;height:22px;flex-shrink:0}
+#page-home .hotbar .cat-chip .px-ico,#page-home .mode-tab .px-ico{width:22px;height:22px}
+#page-home .mode-tab .coin-ico{width:22px;height:22px}
+.px-ui{width:1em;height:1em;flex-shrink:0}
+.px-ui.icon-sm{width:17px;height:17px}.px-ui.icon-md{width:21px;height:21px}.px-ui.icon-lg{width:25px;height:25px}
 </style>
 </head>
 <body>
@@ -797,7 +817,7 @@ footer .fnote{font-weight:800;font-size:15.5px;color:var(--green-light);margin-b
       <span class="acct-coins"><span class="coin-ico" aria-hidden="true"></span><span id="acctCoinAmount">0</span><span class="acct-mc">MC</span></span>
     </div>
     <div class="search-wrap" id="searchWrap">
-      <datalist id="modNames"></datalist><input id="searchInput" list="modNames" autocomplete="off" type="text" placeholder="ابحث عن مود، مطور، أو وسم..." onkeydown="if(event.key==='Enter')doSearch()" onfocus="openSearchFilters()">
+      <datalist id="modNames"></datalist><input id="searchInput" list="modNames" autocomplete="off" type="text" placeholder="ابحث عن مود..." onkeydown="if(event.key==='Enter')doSearch()" onfocus="openSearchFilters()">
       <button class="mc-btn mc-btn-plain" id="searchFilterToggle" onclick="toggleSearchFilters()" title="فلاتر البحث"><i data-lucide="sliders-horizontal" class="icon-sm"></i></button>
       <button class="mc-btn mc-btn-plain" onclick="doSearch()"><i data-lucide="search" class="icon-sm"></i> بحث</button>
       <div class="search-filters-panel" id="searchFiltersPanel">
@@ -936,9 +956,9 @@ footer .fnote{font-weight:800;font-size:15.5px;color:var(--green-light);margin-b
 
 
     <div class="mode-tabs">
-      <button class="mode-tab active" id="allModsToggleBtn" onclick="setModsFilterMode('all')"><i data-lucide="sparkles" class="icon-sm"></i> <span data-tx-static>المودات</span></button>
-      <button class="mode-tab" id="arabizedToggleBtn" onclick="setModsFilterMode('arabized')"><i data-lucide="languages" class="icon-sm"></i> <span data-tx-static>المودات المعرّبة</span></button>
-      <button class="mode-tab" id="mineToggleBtn" onclick="setModsFilterMode('mine')"><i data-lucide="user-check" class="icon-sm"></i> <span data-tx-static>حصريّات ModyMC</span></button>
+      <button class="mode-tab active" id="allModsToggleBtn" onclick="setModsFilterMode('all')"><svg class="px-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="6" height="1" fill="#1b1b1d"/><rect x="1" y="1" width="1" height="1" fill="#1b1b1d"/><rect x="2" y="1" width="7" height="1" fill="#4fd8e0"/><rect x="9" y="1" width="1" height="1" fill="#1b1b1d"/><rect x="2" y="2" width="5" height="1" fill="#1b1b1d"/><rect x="7" y="2" width="4" height="1" fill="#4fd8e0"/><rect x="11" y="2" width="1" height="1" fill="#1b1b1d"/><rect x="8" y="3" width="1" height="1" fill="#1b1b1d"/><rect x="9" y="3" width="2" height="1" fill="#4fd8e0"/><rect x="11" y="3" width="1" height="1" fill="#1b1b1d"/><rect x="7" y="4" width="1" height="1" fill="#1b1b1d"/><rect x="8" y="4" width="1" height="1" fill="#8b5a2b"/><rect x="9" y="4" width="1" height="1" fill="#1b1b1d"/><rect x="10" y="4" width="1" height="1" fill="#4fd8e0"/><rect x="11" y="4" width="1" height="1" fill="#1b1b1d"/><rect x="6" y="5" width="1" height="1" fill="#1b1b1d"/><rect x="7" y="5" width="1" height="1" fill="#8b5a2b"/><rect x="8" y="5" width="1" height="1" fill="#1b1b1d"/><rect x="10" y="5" width="2" height="1" fill="#1b1b1d"/><rect x="5" y="6" width="1" height="1" fill="#1b1b1d"/><rect x="6" y="6" width="1" height="1" fill="#8b5a2b"/><rect x="7" y="6" width="1" height="1" fill="#1b1b1d"/><rect x="4" y="7" width="1" height="1" fill="#1b1b1d"/><rect x="5" y="7" width="1" height="1" fill="#8b5a2b"/><rect x="6" y="7" width="1" height="1" fill="#1b1b1d"/><rect x="3" y="8" width="1" height="1" fill="#1b1b1d"/><rect x="4" y="8" width="1" height="1" fill="#8b5a2b"/><rect x="5" y="8" width="1" height="1" fill="#1b1b1d"/><rect x="2" y="9" width="1" height="1" fill="#1b1b1d"/><rect x="3" y="9" width="1" height="1" fill="#8b5a2b"/><rect x="4" y="9" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="10" width="1" height="1" fill="#1b1b1d"/><rect x="2" y="10" width="1" height="1" fill="#8b5a2b"/><rect x="3" y="10" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="11" width="3" height="1" fill="#1b1b1d"/></svg> <span data-tx-static>المودات</span></button>
+      <button class="mode-tab" id="arabizedToggleBtn" onclick="setModsFilterMode('arabized')"><svg class="px-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="10" height="1" fill="#1b1b1d"/><rect x="0" y="1" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="1" width="1" height="1" fill="#9b6bdc"/><rect x="2" y="1" width="9" height="1" fill="#e0503c"/><rect x="11" y="1" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="2" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="2" width="1" height="1" fill="#9b6bdc"/><rect x="2" y="2" width="9" height="1" fill="#e0503c"/><rect x="11" y="2" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="3" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="3" width="1" height="1" fill="#9b6bdc"/><rect x="2" y="3" width="2" height="1" fill="#e0503c"/><rect x="4" y="3" width="5" height="1" fill="#ffffff"/><rect x="9" y="3" width="2" height="1" fill="#e0503c"/><rect x="11" y="3" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="4" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="4" width="1" height="1" fill="#9b6bdc"/><rect x="2" y="4" width="6" height="1" fill="#e0503c"/><rect x="8" y="4" width="1" height="1" fill="#ffffff"/><rect x="9" y="4" width="2" height="1" fill="#e0503c"/><rect x="11" y="4" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="5" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="5" width="1" height="1" fill="#9b6bdc"/><rect x="2" y="5" width="2" height="1" fill="#e0503c"/><rect x="4" y="5" width="5" height="1" fill="#ffffff"/><rect x="9" y="5" width="2" height="1" fill="#e0503c"/><rect x="11" y="5" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="6" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="6" width="1" height="1" fill="#9b6bdc"/><rect x="2" y="6" width="2" height="1" fill="#e0503c"/><rect x="4" y="6" width="1" height="1" fill="#ffffff"/><rect x="5" y="6" width="6" height="1" fill="#e0503c"/><rect x="11" y="6" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="7" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="7" width="1" height="1" fill="#9b6bdc"/><rect x="2" y="7" width="2" height="1" fill="#e0503c"/><rect x="4" y="7" width="5" height="1" fill="#ffffff"/><rect x="9" y="7" width="2" height="1" fill="#e0503c"/><rect x="11" y="7" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="8" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="8" width="1" height="1" fill="#9b6bdc"/><rect x="2" y="8" width="9" height="1" fill="#e0503c"/><rect x="11" y="8" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="9" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="9" width="1" height="1" fill="#9b6bdc"/><rect x="2" y="9" width="10" height="1" fill="#1b1b1d"/><rect x="0" y="10" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="10" width="1" height="1" fill="#9b6bdc"/><rect x="2" y="10" width="9" height="1" fill="#ffffff"/><rect x="11" y="10" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="11" width="10" height="1" fill="#1b1b1d"/></svg> <span data-tx-static>المودات المعرّبة</span></button>
+      <button class="mode-tab" id="mineToggleBtn" onclick="setModsFilterMode('mine')"><svg class="px-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="1" width="6" height="1" fill="#1b1b1d"/><rect x="2" y="2" width="1" height="1" fill="#1b1b1d"/><rect x="3" y="2" width="2" height="1" fill="#ffffff"/><rect x="5" y="2" width="4" height="1" fill="#4fd8e0"/><rect x="9" y="2" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="3" width="1" height="1" fill="#1b1b1d"/><rect x="2" y="3" width="2" height="1" fill="#ffffff"/><rect x="4" y="3" width="6" height="1" fill="#4fd8e0"/><rect x="10" y="3" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="4" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="4" width="1" height="1" fill="#ffffff"/><rect x="2" y="4" width="8" height="1" fill="#4fd8e0"/><rect x="10" y="4" width="1" height="1" fill="#1f8f9a"/><rect x="11" y="4" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="5" width="12" height="1" fill="#1b1b1d"/><rect x="1" y="6" width="1" height="1" fill="#1b1b1d"/><rect x="2" y="6" width="6" height="1" fill="#4fd8e0"/><rect x="8" y="6" width="2" height="1" fill="#1f8f9a"/><rect x="10" y="6" width="1" height="1" fill="#1b1b1d"/><rect x="2" y="7" width="1" height="1" fill="#1b1b1d"/><rect x="3" y="7" width="4" height="1" fill="#4fd8e0"/><rect x="7" y="7" width="3" height="1" fill="#1f8f9a"/><rect x="10" y="7" width="1" height="1" fill="#1b1b1d"/><rect x="3" y="8" width="1" height="1" fill="#1b1b1d"/><rect x="4" y="8" width="2" height="1" fill="#4fd8e0"/><rect x="6" y="8" width="2" height="1" fill="#1f8f9a"/><rect x="8" y="8" width="1" height="1" fill="#1b1b1d"/><rect x="4" y="9" width="1" height="1" fill="#1b1b1d"/><rect x="5" y="9" width="1" height="1" fill="#4fd8e0"/><rect x="6" y="9" width="1" height="1" fill="#1f8f9a"/><rect x="7" y="9" width="1" height="1" fill="#1b1b1d"/><rect x="5" y="10" width="2" height="1" fill="#1b1b1d"/></svg> <span data-tx-static>حصريّات ModyMC</span></button>
       <button class="mode-tab" id="paidToggleBtn" onclick="setModsFilterMode('paid')"><span class="coin-ico" aria-hidden="true"></span> <span data-tx-static>المودات المدفوعة</span></button>
     </div>
     
@@ -1257,6 +1277,7 @@ footer .fnote{font-weight:800;font-size:15.5px;color:var(--green-light);margin-b
       <div class="admin-stat"><div class="n" id="adminStatDownloads">0</div><div class="l">إجمالي التحميلات</div></div>
       <div class="admin-stat"><div class="n" id="adminStatReports">0</div><div class="l">بلاغات بانتظار المراجعة</div></div>
     </div>
+    <div id="adminWeekly" style="margin-bottom:20px"></div>
     <button class="mc-btn primary" style="margin-top:6px;" onclick="downloadBackup()"><i data-lucide="database-backup" class="icon-sm"></i> تنزيل نسخة احتياطية من البيانات</button>
 
     <h3 style="font-size:15px;color:var(--green-light);margin-top:34px;">طلبات المودات (اطلب مود)</h3>
@@ -1379,6 +1400,7 @@ const CAT_SVG = {
   "palette":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18c1.2 0 2-1 2-2 0-.6-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 004-4c0-4.4-4-7.5-9-7.5z"/><circle cx="7" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="9" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="14" cy="7" r="1" fill="currentColor" stroke="none"/></svg>',
   "puzzle":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h4v2.2a1.8 1.8 0 103.5 0V4H20v4.3a1.8 1.8 0 100 3.4V16h-4.2a1.8 1.8 0 10-3.6 0H8v-4.2a1.8 1.8 0 100-3.6V8H4V4h5z"/></svg>'
 };
+const PX_SVG = {'layout-grid':'<svg class="px-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="12" height="1" fill="#1b1b1d"/><rect x="0" y="1" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="1" width="10" height="1" fill="#6cc24a"/><rect x="11" y="1" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="2" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="2" width="1" height="1" fill="#6cc24a"/><rect x="2" y="2" width="1" height="1" fill="#3b7d25"/><rect x="3" y="2" width="3" height="1" fill="#6cc24a"/><rect x="6" y="2" width="1" height="1" fill="#3b7d25"/><rect x="7" y="2" width="4" height="1" fill="#6cc24a"/><rect x="11" y="2" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="3" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="3" width="8" height="1" fill="#6cc24a"/><rect x="9" y="3" width="1" height="1" fill="#3b7d25"/><rect x="10" y="3" width="1" height="1" fill="#6cc24a"/><rect x="11" y="3" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="4" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="4" width="1" height="1" fill="#3b7d25"/><rect x="2" y="4" width="1" height="1" fill="#6cc24a"/><rect x="3" y="4" width="1" height="1" fill="#8b5a2b"/><rect x="4" y="4" width="1" height="1" fill="#3b7d25"/><rect x="5" y="4" width="1" height="1" fill="#6cc24a"/><rect x="6" y="4" width="1" height="1" fill="#3b7d25"/><rect x="7" y="4" width="1" height="1" fill="#8b5a2b"/><rect x="8" y="4" width="1" height="1" fill="#6cc24a"/><rect x="9" y="4" width="1" height="1" fill="#3b7d25"/><rect x="10" y="4" width="1" height="1" fill="#8b5a2b"/><rect x="11" y="4" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="5" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="5" width="1" height="1" fill="#8b5a2b"/><rect x="2" y="5" width="1" height="1" fill="#3b7d25"/><rect x="3" y="5" width="2" height="1" fill="#8b5a2b"/><rect x="5" y="5" width="1" height="1" fill="#3b7d25"/><rect x="6" y="5" width="5" height="1" fill="#8b5a2b"/><rect x="11" y="5" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="6" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="6" width="10" height="1" fill="#8b5a2b"/><rect x="11" y="6" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="7" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="7" width="2" height="1" fill="#8b5a2b"/><rect x="3" y="7" width="1" height="1" fill="#c98a12"/><rect x="4" y="7" width="7" height="1" fill="#8b5a2b"/><rect x="11" y="7" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="8" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="8" width="7" height="1" fill="#8b5a2b"/><rect x="8" y="8" width="1" height="1" fill="#c98a12"/><rect x="9" y="8" width="2" height="1" fill="#8b5a2b"/><rect x="11" y="8" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="9" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="9" width="4" height="1" fill="#8b5a2b"/><rect x="5" y="9" width="1" height="1" fill="#c98a12"/><rect x="6" y="9" width="5" height="1" fill="#8b5a2b"/><rect x="11" y="9" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="10" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="10" width="10" height="1" fill="#8b5a2b"/><rect x="11" y="10" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="11" width="12" height="1" fill="#1b1b1d"/></svg>','app-window':'<svg class="px-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="1" width="12" height="1" fill="#1b1b1d"/><rect x="0" y="2" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="2" width="6" height="1" fill="#3f7fd6"/><rect x="7" y="2" width="1" height="1" fill="#e0503c"/><rect x="8" y="2" width="1" height="1" fill="#ffffff"/><rect x="9" y="2" width="1" height="1" fill="#f4c531"/><rect x="10" y="2" width="1" height="1" fill="#ffffff"/><rect x="11" y="2" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="3" width="12" height="1" fill="#1b1b1d"/><rect x="0" y="4" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="4" width="10" height="1" fill="#ffffff"/><rect x="11" y="4" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="5" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="5" width="1" height="1" fill="#ffffff"/><rect x="2" y="5" width="4" height="1" fill="#6cc24a"/><rect x="6" y="5" width="1" height="1" fill="#ffffff"/><rect x="7" y="5" width="3" height="1" fill="#3f7fd6"/><rect x="10" y="5" width="1" height="1" fill="#ffffff"/><rect x="11" y="5" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="6" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="6" width="1" height="1" fill="#ffffff"/><rect x="2" y="6" width="4" height="1" fill="#6cc24a"/><rect x="6" y="6" width="5" height="1" fill="#ffffff"/><rect x="11" y="6" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="7" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="7" width="6" height="1" fill="#ffffff"/><rect x="7" y="7" width="3" height="1" fill="#3f7fd6"/><rect x="10" y="7" width="1" height="1" fill="#ffffff"/><rect x="11" y="7" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="8" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="8" width="1" height="1" fill="#ffffff"/><rect x="2" y="8" width="8" height="1" fill="#f4c531"/><rect x="10" y="8" width="1" height="1" fill="#ffffff"/><rect x="11" y="8" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="9" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="9" width="10" height="1" fill="#ffffff"/><rect x="11" y="9" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="10" width="12" height="1" fill="#1b1b1d"/></svg>','palette':'<svg class="px-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="0" width="4" height="1" fill="#1b1b1d"/><rect x="2" y="1" width="2" height="1" fill="#1b1b1d"/><rect x="4" y="1" width="4" height="1" fill="#ffffff"/><rect x="8" y="1" width="2" height="1" fill="#1b1b1d"/><rect x="1" y="2" width="1" height="1" fill="#1b1b1d"/><rect x="2" y="2" width="2" height="1" fill="#ffffff"/><rect x="4" y="2" width="2" height="1" fill="#e0503c"/><rect x="6" y="2" width="2" height="1" fill="#ffffff"/><rect x="8" y="2" width="2" height="1" fill="#f4c531"/><rect x="10" y="2" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="3" width="1" height="1" fill="#1b1b1d"/><rect x="2" y="3" width="2" height="1" fill="#ffffff"/><rect x="4" y="3" width="2" height="1" fill="#e0503c"/><rect x="6" y="3" width="2" height="1" fill="#ffffff"/><rect x="8" y="3" width="2" height="1" fill="#f4c531"/><rect x="10" y="3" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="4" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="4" width="10" height="1" fill="#ffffff"/><rect x="11" y="4" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="5" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="5" width="1" height="1" fill="#ffffff"/><rect x="2" y="5" width="2" height="1" fill="#3f7fd6"/><rect x="4" y="5" width="7" height="1" fill="#ffffff"/><rect x="11" y="5" width="1" height="1" fill="#1b1b1d"/><rect x="0" y="6" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="6" width="1" height="1" fill="#ffffff"/><rect x="2" y="6" width="2" height="1" fill="#3f7fd6"/><rect x="4" y="6" width="3" height="1" fill="#ffffff"/><rect x="7" y="6" width="4" height="1" fill="#1b1b1d"/><rect x="0" y="7" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="7" width="6" height="1" fill="#ffffff"/><rect x="7" y="7" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="8" width="1" height="1" fill="#1b1b1d"/><rect x="2" y="8" width="1" height="1" fill="#ffffff"/><rect x="3" y="8" width="2" height="1" fill="#6cc24a"/><rect x="5" y="8" width="2" height="1" fill="#ffffff"/><rect x="7" y="8" width="3" height="1" fill="#1b1b1d"/><rect x="1" y="9" width="1" height="1" fill="#1b1b1d"/><rect x="2" y="9" width="1" height="1" fill="#ffffff"/><rect x="3" y="9" width="2" height="1" fill="#6cc24a"/><rect x="5" y="9" width="4" height="1" fill="#ffffff"/><rect x="9" y="9" width="1" height="1" fill="#1b1b1d"/><rect x="2" y="10" width="2" height="1" fill="#1b1b1d"/><rect x="4" y="10" width="4" height="1" fill="#ffffff"/><rect x="8" y="10" width="1" height="1" fill="#1b1b1d"/><rect x="4" y="11" width="4" height="1" fill="#1b1b1d"/></svg>','puzzle':'<svg class="px-ico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="0" width="3" height="1" fill="#1b1b1d"/><rect x="3" y="1" width="1" height="1" fill="#1b1b1d"/><rect x="4" y="1" width="3" height="1" fill="#6cc24a"/><rect x="7" y="1" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="2" width="3" height="1" fill="#1b1b1d"/><rect x="4" y="2" width="3" height="1" fill="#6cc24a"/><rect x="7" y="2" width="3" height="1" fill="#1b1b1d"/><rect x="1" y="3" width="1" height="1" fill="#1b1b1d"/><rect x="2" y="3" width="7" height="1" fill="#6cc24a"/><rect x="9" y="3" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="4" width="1" height="1" fill="#1b1b1d"/><rect x="2" y="4" width="7" height="1" fill="#6cc24a"/><rect x="9" y="4" width="2" height="1" fill="#1b1b1d"/><rect x="1" y="5" width="1" height="1" fill="#1b1b1d"/><rect x="2" y="5" width="8" height="1" fill="#6cc24a"/><rect x="10" y="5" width="1" height="1" fill="#3b7d25"/><rect x="11" y="5" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="6" width="1" height="1" fill="#1b1b1d"/><rect x="2" y="6" width="8" height="1" fill="#6cc24a"/><rect x="10" y="6" width="1" height="1" fill="#3b7d25"/><rect x="11" y="6" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="7" width="1" height="1" fill="#1b1b1d"/><rect x="2" y="7" width="7" height="1" fill="#6cc24a"/><rect x="9" y="7" width="2" height="1" fill="#1b1b1d"/><rect x="1" y="8" width="1" height="1" fill="#1b1b1d"/><rect x="2" y="8" width="7" height="1" fill="#6cc24a"/><rect x="9" y="8" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="9" width="1" height="1" fill="#1b1b1d"/><rect x="2" y="9" width="7" height="1" fill="#3b7d25"/><rect x="9" y="9" width="1" height="1" fill="#1b1b1d"/><rect x="1" y="10" width="9" height="1" fill="#1b1b1d"/></svg>'};
 const CATEGORIES = [
   {name:"الكل",icon:"layout-grid"},{name:"PvP",icon:"swords"},
   {name:"العوالم",icon:"globe"},{name:"UI",icon:"app-window"},
@@ -1443,7 +1465,7 @@ function mediaThumbHtml(m, extraStyle){
   const imgs = m.images || [];
   if(!imgs.length) return null;
   const firstImg = imgs.find(u=>!isVideoUrl(u));
-  if(firstImg) return `<img src="${firstImg}" style="${extraStyle||''}">`;
+  if(firstImg) return `<img loading="lazy" decoding="async" src="${firstImg}" style="${extraStyle||''}">`;
   // كل الملفات فيديو، نعرض أول واحد كفيديو بدون تشغيل تلقائي
   return `<video src="${imgs[0]}" muted playsinline preload="metadata" style="${extraStyle||''}"></video>`;
 }
@@ -1467,7 +1489,21 @@ function checkInAppBrowser(){
     if(el) el.style.display = 'block';
   }
 }
-function refreshIcons(){ if(window.lucide) lucide.createIcons(); }
+const PX_UI = {'home':'M5 0h2v1h-2zM4 1h4v1h-4zM3 2h6v1h-6zM2 3h8v1h-8zM1 4h10v1h-10zM0 5h12v1h-12zM1 6h10v1h-10zM1 7h3v1h-3zM8 7h3v1h-3zM1 8h3v1h-3zM8 8h3v1h-3zM1 9h3v1h-3zM8 9h3v1h-3zM1 10h3v1h-3zM8 10h3v1h-3z','menu':'M0 1h12v1h-12zM0 2h12v1h-12zM0 5h12v1h-12zM0 6h12v1h-12zM0 9h12v1h-12zM0 10h12v1h-12z','package':'M4 0h4v1h-4zM2 1h8v1h-8zM0 2h12v1h-12zM0 3h3v1h-3zM5 3h2v1h-2zM9 3h3v1h-3zM0 4h5v1h-5zM7 4h5v1h-5zM0 5h1v1h-1zM3 5h6v1h-6zM11 5h1v1h-1zM0 6h1v1h-1zM5 6h2v1h-2zM11 6h1v1h-1zM0 7h1v1h-1zM5 7h2v1h-2zM11 7h1v1h-1zM0 8h3v1h-3zM5 8h2v1h-2zM9 8h3v1h-3zM2 9h8v1h-8zM4 10h4v1h-4z','download':'M4 0h4v1h-4zM4 1h4v1h-4zM4 2h4v1h-4zM4 3h4v1h-4zM1 4h10v1h-10zM2 5h8v1h-8zM3 6h6v1h-6zM4 7h4v1h-4zM0 8h2v1h-2zM5 8h2v1h-2zM10 8h2v1h-2zM0 9h2v1h-2zM10 9h2v1h-2zM0 10h12v1h-12z','eye':'M3 2h6v1h-6zM1 3h3v1h-3zM8 3h3v1h-3zM0 4h2v1h-2zM5 4h2v1h-2zM10 4h2v1h-2zM0 5h1v1h-1zM4 5h4v1h-4zM11 5h1v1h-1zM0 6h2v1h-2zM5 6h2v1h-2zM10 6h2v1h-2zM1 7h3v1h-3zM8 7h3v1h-3zM3 8h6v1h-6z','search':'M2 0h5v1h-5zM1 1h2v1h-2zM6 1h2v1h-2zM0 2h2v1h-2zM7 2h2v1h-2zM0 3h2v1h-2zM7 3h2v1h-2zM0 4h2v1h-2zM7 4h2v1h-2zM1 5h2v1h-2zM6 5h2v1h-2zM2 6h6v1h-6zM6 7h3v1h-3zM7 8h3v1h-3zM8 9h3v1h-3zM9 10h2v1h-2z','sliders-horizontal':'M0 1h7v1h-7zM8 1h3v1h-3zM0 2h8v1h-8zM9 2h3v1h-3zM0 3h7v1h-7zM8 3h3v1h-3zM2 5h3v1h-3zM6 5h6v1h-6zM1 6h3v1h-3zM5 6h7v1h-7zM2 7h3v1h-3zM6 7h6v1h-6zM0 9h5v1h-5zM6 9h3v1h-3zM0 10h12v1h-12z','user':'M4 0h4v1h-4zM3 1h6v1h-6zM3 2h6v1h-6zM3 3h6v1h-6zM4 4h4v1h-4zM2 6h8v1h-8zM1 7h10v1h-10zM0 8h12v1h-12zM0 9h12v1h-12zM0 10h12v1h-12z','star':'M5 0h2v1h-2zM5 1h2v1h-2zM4 2h4v1h-4zM0 3h12v1h-12zM1 4h10v1h-10zM2 5h8v1h-8zM3 6h6v1h-6zM2 7h8v1h-8zM2 8h3v1h-3zM7 8h3v1h-3zM1 9h3v1h-3zM8 9h3v1h-3zM1 10h2v1h-2zM9 10h2v1h-2z','heart':'M1 1h3v1h-3zM8 1h3v1h-3zM0 2h5v1h-5zM7 2h5v1h-5zM0 3h12v1h-12zM0 4h12v1h-12zM0 5h12v1h-12zM1 6h10v1h-10zM2 7h8v1h-8zM3 8h6v1h-6zM4 9h4v1h-4zM5 10h2v1h-2z','arrow-right':'M6 1h2v1h-2zM6 2h3v1h-3zM6 3h4v1h-4zM0 4h11v1h-11zM0 5h12v1h-12zM0 6h11v1h-11zM6 7h4v1h-4zM6 8h3v1h-3zM6 9h2v1h-2z','chevron-left':'M7 0h2v1h-2zM6 1h3v1h-3zM5 2h3v1h-3zM4 3h3v1h-3zM3 4h3v1h-3zM2 5h3v1h-3zM3 6h3v1h-3zM4 7h3v1h-3zM5 8h3v1h-3zM6 9h3v1h-3zM7 10h2v1h-2z','chevron-right':'M3 0h2v1h-2zM3 1h3v1h-3zM4 2h3v1h-3zM5 3h3v1h-3zM6 4h3v1h-3zM7 5h3v1h-3zM6 6h3v1h-3zM5 7h3v1h-3zM4 8h3v1h-3zM3 9h3v1h-3zM3 10h2v1h-2z','x':'M0 0h2v1h-2zM10 0h2v1h-2zM0 1h3v1h-3zM9 1h3v1h-3zM1 2h3v1h-3zM8 2h3v1h-3zM2 3h3v1h-3zM7 3h3v1h-3zM3 4h6v1h-6zM4 5h4v1h-4zM3 6h6v1h-6zM2 7h3v1h-3zM7 7h3v1h-3zM1 8h3v1h-3zM8 8h3v1h-3zM0 9h3v1h-3zM9 9h3v1h-3zM0 10h2v1h-2zM10 10h2v1h-2z','check':'M10 1h2v1h-2zM9 2h3v1h-3zM8 3h3v1h-3zM0 4h2v1h-2zM7 4h3v1h-3zM0 5h3v1h-3zM6 5h3v1h-3zM1 6h3v1h-3zM5 6h3v1h-3zM2 7h5v1h-5zM3 8h3v1h-3zM4 9h1v1h-1z','share-2':'M8 0h3v1h-3zM7 1h5v1h-5zM7 2h5v1h-5zM5 3h2v1h-2zM8 3h3v1h-3zM1 4h3v1h-3zM5 4h1v1h-1zM0 5h5v1h-5zM0 6h5v1h-5zM1 7h3v1h-3zM5 7h2v1h-2zM7 8h1v1h-1zM9 8h3v1h-3zM7 9h5v1h-5zM7 10h5v1h-5zM8 11h3v1h-3z','calendar':'M2 0h2v1h-2zM8 0h2v1h-2zM0 1h12v1h-12zM0 2h12v1h-12zM0 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM2 4h2v1h-2zM5 4h2v1h-2zM8 4h2v1h-2zM11 4h1v1h-1zM0 5h1v1h-1zM2 5h2v1h-2zM5 5h2v1h-2zM8 5h2v1h-2zM11 5h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM2 7h2v1h-2zM5 7h2v1h-2zM11 7h1v1h-1zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h2v1h-2zM11 8h1v1h-1zM0 9h1v1h-1zM11 9h1v1h-1zM0 10h12v1h-12z'};
+// أيقونات بكسل بستايل ماين كرافت، والباقي من lucide
+function refreshIcons(){
+  document.querySelectorAll('i[data-lucide]').forEach(el=>{
+    const d = PX_UI[el.dataset.lucide]; if(!d) return;
+    const t = document.createElement('template');
+    t.innerHTML = '<svg viewBox="0 0 12 12" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true"><path d="'+d+'"/></svg>';
+    const svg = t.content.firstChild;
+    svg.setAttribute('class', 'lucide lucide-'+el.dataset.lucide+' px-ui '+el.className);
+    if(el.id) svg.id = el.id;
+    if(el.getAttribute('style')) svg.setAttribute('style', el.getAttribute('style'));
+    el.replaceWith(svg);
+  });
+  if(window.lucide) lucide.createIcons();
+}
 
 // Tracks which mod IDs this device has already counted as a "view", so re-opening
 // the same mod from the same browser doesn't inflate the view counter.
@@ -1526,6 +1562,7 @@ function detectDefaultLang(){
 }
 let currentLang = localStorage.getItem('mobymc_lang') || detectDefaultLang();
 const STATIC_I18N = {
+  'جديد':'New','مدفوع':'Paid','يعمل على ماين كرافت ':'Works on Minecraft ','حجم الملف ':'File size ','الكل':'All','ترتيب حسب':'Sort by','للأعلى':'Back to top',
   "طرق الحصول على MC":"Ways to get MC","اضغط لمعرفة كيف تشحن رصيدك":"Tap to see how to top up your balance",
   "المودات المدفوعة":"Paid Mods","لا توجد مودات مدفوعة بعد":"No paid mods yet","رصيدك":"Your balance","رصيدك من العملة":"Your coin balance",
   "السعر":"Price","عملة":"coins","مدفوع":"Paid","تم الشراء":"Owned","اشترِ بـ ":"Buy for ","رصيد":"Balance",
@@ -2239,12 +2276,28 @@ function refreshAuthNav(){
 }
 
 /* ============ FETCH MODS (RLS decides what each viewer can see) ============ */
+let modsLoadSeq = 0, modsLoadedOnce = false;
 async function refreshMods(){
-  const { data, error } = await sb.from('mods')
+  const seq = ++modsLoadSeq;
+  const load = (from,to)=> sb.from('mods')
     .select('*, author:profiles!mods_author_id_fkey(username, verified, avatar_url)')
-    .order('created_at', { ascending:false });
+    .order('created_at', { ascending:false }).order('id', { ascending:false }).range(from,to);
+  const { data, error } = await load(0,23);
   if(error){ showToast(ss('⚠️ تعذّر تحميل المودات: ')+error.message); MODS=[]; return; }
   MODS = data.map(normalizeMod);
+  if(data.length < 24) { modsLoadedOnce = true; return; }
+  // أول دفعة بتظهر فوراً، والباقي على دفعات
+  const rest = async ()=>{
+    for(let from=24;;from+=100){
+      const r = await load(from, from+99);
+      if(r.error || seq!==modsLoadSeq) return;
+      MODS = MODS.concat(r.data.map(normalizeMod));
+      if(r.data.length < 100) break;
+    }
+  };
+  if(modsLoadedOnce) return rest();
+  modsLoadedOnce = true;
+  rest().then(()=>{ renderGrids(); refreshIcons(); });
 }
 
 /* ============ CARDS / GRID ============ */
@@ -2286,8 +2339,7 @@ function modCard(m){
       ${thumb}
     </div>
     <div class="mod-body">
-      <div class="chips">${Date.now()-new Date(m.createdAt)<6048e5?`<span class="chip">${ss('جديد')}</span>`:''}${m.isPaid?`<span class="chip">${ss('مدفوع')}</span>`:''}${m.mcVersion?`<span class="chip">Minecraft ${escapeHtml(m.mcVersion)}</span>`:''}</div>
-      ${tagsHtml ? `<div class="card-tags">${tagsHtml}</div>` : ''}
+      <div class="card-tags">${Date.now()-new Date(m.createdAt)<6048e5?`<span class="chip">${ss('جديد')}</span>`:''}${m.isPaid?`<span class="chip">${ss('مدفوع')}</span>`:''}${m.mcVersion?`<span class="chip">Minecraft ${escapeHtml(m.mcVersion)}</span>`:''}${tagsHtml||''}</div>
       <div class="name" data-tx>${escapeHtml(m.name)}</div>
       ${shortDesc ? `<div class="card-desc" data-tx>${escapeHtml(shortDesc)}</div>` : ''}
       ${m.isPaid ? (MY_PURCHASES.has(m.id)
@@ -2396,8 +2448,8 @@ async function renderDownloadsHistory(){
 
 function renderHotbar(){
   const wrap = document.getElementById('categoryHotbar');
-  wrap.innerHTML = CATEGORIES.map((c)=>`
-    <button class="cat-chip ${c.name===currentCategory?'active':''}" onclick="filterCat('${c.name}')"><span class="chip-icon">${CAT_SVG[c.icon]||''}</span> ${ss(c.name)}</button>`).join('');
+  wrap.innerHTML = CATEGORIES.filter(c=>c.name!=='PvP' && c.name!=='العوالم').map((c)=>`
+    <button class="cat-chip ${c.name===currentCategory?'active':''}" onclick="filterCat('${c.name}')"><span class="chip-icon">${PX_SVG[c.icon]||CAT_SVG[c.icon]||''}</span> ${ss(c.name)}</button>`).join('');
   refreshIcons();
 }
 function filterCat(c){ currentCategory=c; pageLatest=1; renderHotbar(); renderGrids(); }
@@ -2467,15 +2519,19 @@ document.addEventListener('click', (e)=>{
 function selectAsButtons(id){
   const sel=document.getElementById(id); if(!sel) return;
   const row=document.createElement('div'); row.className='opt-row'; sel.classList.add('as-chips'); sel.after(row);
-  const mark=()=>[...row.children].forEach(b=>b.classList.toggle('on', b.dataset.v===sel.value));
+  const mark=()=>[...row.children].forEach(b=>b.classList.toggle('active', b.dataset.v===sel.value));
   const draw=()=>{ row.replaceChildren(...[...sel.options].map(o=>{
-    const b=document.createElement('button'); b.type='button'; b.dataset.v=o.value; b.textContent= id!=='filterRating' ? o.textContent : (o.value==='0' ? ss('الكل') : '\u200E'+o.value+'+ ★');
-    b.onclick=()=>{ sel.value=o.value; mark(); onFilterChange(); }; return b; })); mark(); };
+    const b=document.createElement('button'); b.type='button'; b.className='mode-tab'; b.dataset.v=o.value; b.textContent= id!=='filterRating' ? o.textContent : (o.value==='0' ? ss('الكل') : '\u200E'+o.value+'+ ★');
+    b.onclick=()=>{ sel.value=o.value; mark(); onFilterChange(); b.closest('.search-filters-panel').classList.remove('open'); }; return b; })); mark(); };
   draw();
   new MutationObserver(draw).observe(sel,{childList:true,subtree:true,characterData:true});
   document.addEventListener('filters-reset', mark);
 }
-document.addEventListener('DOMContentLoaded',()=>['sortMods','filterMcVersion','filterRating'].forEach(selectAsButtons));
+document.addEventListener('DOMContentLoaded',()=>{
+  const sel=document.getElementById('sortMods');
+  [...sel.options].filter(o=>/rat|تقييم/i.test(o.value+o.text)).forEach(o=>o.remove());
+  selectAsButtons('sortMods');
+});
 function clearFilters(){
   const verSel = document.getElementById('filterMcVersion');
   const ratSel = document.getElementById('filterRating');
@@ -2825,9 +2881,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   const input=document.getElementById('searchInput'), list=document.getElementById('modNames');
   input.addEventListener('focus',()=>list.replaceChildren(...MODS.filter(m=>m.status==='published').map(m=>new Option(m.name))));
   input.addEventListener('input',()=>{ const hit=MODS.find(m=>m.status==='published' && m.name===input.value); if(hit){ input.blur(); openMod(hit.id); } });
-  const up=document.createElement('button'); up.id='toTop'; up.textContent='↑'; up.title='للأعلى'; up.className='mc-btn';
+  const up=document.createElement('button'); up.id='toTop'; up.title=ss('للأعلى'); up.setAttribute('aria-label',up.title);
+  up.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 20V5M5 12l7-7 7 7"/></svg>';
   up.onclick=()=>scrollTo({top:0,behavior:'smooth'}); document.body.appendChild(up);
-  addEventListener('scroll',()=>up.style.display=scrollY>600?'block':'none',{passive:true});
+  addEventListener('scroll',()=>up.style.display=scrollY>600?'flex':'none',{passive:true});
 });
 async function doSearch(){
   currentSearchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -3037,7 +3094,8 @@ async function deliverFile(url, fileName){
       chunks.push(value); got += value.length;
       showProgress(total ? got/total : 0, 'جاري التحميل');
     }
-    const blob = new Blob(chunks);
+    // بدون نوع محدد، كروم على أندرويد بيزيد .txt لآخر الاسم
+    const blob = new Blob(chunks, { type: 'application/octet-stream' });
     const blobUrl = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = blobUrl;
@@ -3852,7 +3910,17 @@ function pagerNav(listElId, dotsElId, dir){
   const next = Math.min(total-1, Math.max(0, cur + dir));
   listEl.scrollTo({ left: sign*next*listEl.clientWidth, behavior:'smooth' });
 }
+async function renderWeeklyTop(){
+  const box = document.getElementById('adminWeekly');
+  const { data, error } = await sb.rpc('admin_weekly_top');
+  if(error || !data){ box.textContent = ''; return; }
+  const list = (title, rows)=> `<h3 style="font-size:15px;color:var(--green-light)">${title}</h3>` + (rows.length
+    ? rows.map(r=>`<div class="stat-row" onclick="openMod(${Number(r.id)})"><span>${escapeHtml(r.name)}</span><b>${Number(r.n)}</b></div>`).join('')
+    : '<p style="color:var(--muted)">ما في بيانات لسا</p>');
+  box.innerHTML = list('الأكثر تحميلاً هالأسبوع', data.downloads) + list('الأكثر مشاهدة هالأسبوع', data.views);
+}
 function renderAdmin(){
+  renderWeeklyTop();
   const pending = MODS.filter(m=>m.status==='pending');
   const published = MODS.filter(m=>m.status==='published');
 
@@ -4239,10 +4307,12 @@ async function init(){
     if(currentUser) openMyRequests();
   }
 }
-sb.auth.onAuthStateChange(async (event, session)=>{
-  if(session){ await loadCurrentUserProfile(session.user); } else { currentUser = null; }
-  refreshAuthNav();
-  loadMyRequestsBadge();
+sb.auth.onAuthStateChange((event, session)=>{
+  setTimeout(async ()=>{
+    if(session){ await loadCurrentUserProfile(session.user); } else { currentUser = null; }
+    refreshAuthNav();
+    loadMyRequestsBadge();
+  }, 0);
 });
 init();
 
@@ -4306,12 +4376,7 @@ async function enableNotifications(){
       sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY) });
     }
     const json = sub.toJSON();
-    const { error } = await sb.from('push_subscriptions').upsert({
-      endpoint: json.endpoint,
-      p256dh: json.keys.p256dh,
-      auth: json.keys.auth,
-      user_id: currentUser ? currentUser.id : null
-    }, { onConflict: 'endpoint' });
+    const { error } = await sb.rpc('save_push_subscription', { p_endpoint: json.endpoint, p_p256dh: json.keys.p256dh, p_auth: json.keys.auth });
     if(error) throw error;
     showToast(ss('✅ تفعّلات إشعارات المودات الجديدة'));
     return true;
