@@ -74,10 +74,10 @@ body{
   font-family:var(--font);font-weight:500;font-size:18px;line-height:1.5;min-height:100vh;
   overflow-x:hidden;
 }
-html[lang="en"] body{font-family:'Minecraft', var(--font);}
-html[lang="en"] .mc-btn{font-family:'Minecraft', var(--font);letter-spacing:.3px;}
-html[lang="ar"] body{font-family:'MinecraftAR', var(--font);}
-html[lang="ar"] .mc-btn{font-family:'MinecraftAR', var(--font);}
+html[lang="en"] body{font-family:var(--font);}
+html[lang="en"] .mc-btn{font-family:var(--font);}
+html[lang="ar"] body{font-family:var(--font);}
+html[lang="ar"] .mc-btn{font-family:var(--font);}
 h1,h2,h3{font-weight:800;line-height:1.4;}
 a{color:inherit;text-decoration:none;}
 ::selection{background:var(--green);color:#fff;}
@@ -827,7 +827,74 @@ body.kb-open #fmtList .grp{padding:3px 0}
 #fmtColors button{border:0;border-radius:8px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.28),0 0 0 2px #111;transition:transform .1s}
 #fmtColors button:active{transform:scale(1.18)}
 #fmtFab{border-radius:16px;background:linear-gradient(180deg,#66b545,#3f7f27)}
+/* نوافذ بستايل ماين كرافت */
+.mc-dlg{align-items:flex-start;padding:12vh 16px 16px;background:rgba(0,0,0,.72);overflow-y:auto}
+.mc-dlg>div{display:flex;flex-wrap:wrap;gap:10px;background:#c6c6c6;color:#262626;border:3px solid #000;border-radius:0;padding:30px 14px 16px;position:relative;box-shadow:inset 3px 3px 0 #fff,inset -3px -3px 0 #555,0 14px 34px rgba(0,0,0,.6);animation:dlgIn .14s steps(4)}
+.mc-dlg>div::before{content:'';position:absolute;left:0;right:0;top:0;height:16px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2716%27%20viewBox%3D%270%200%2016%208%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%278%27%20fill%3D%27%238b5a2b%27/%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%273%27%20fill%3D%27%235fae3b%27/%3E%3Crect%20x%3D%271%27%20y%3D%273%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%235fae3b%27/%3E%3Crect%20x%3D%272%27%20y%3D%273%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%235fae3b%27/%3E%3Crect%20x%3D%275%27%20y%3D%273%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%235fae3b%27/%3E%3Crect%20x%3D%279%27%20y%3D%273%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%235fae3b%27/%3E%3Crect%20x%3D%2710%27%20y%3D%273%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%235fae3b%27/%3E%3Crect%20x%3D%2713%27%20y%3D%273%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%235fae3b%27/%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%236e451f%27/%3E%3Crect%20x%3D%277%27%20y%3D%274%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%23a9713a%27/%3E%3Crect%20x%3D%2712%27%20y%3D%276%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%236e451f%27/%3E%3Crect%20x%3D%2714%27%20y%3D%274%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%23a9713a%27/%3E%3Crect%20x%3D%278%27%20y%3D%276%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%236e451f%27/%3E%3Crect%20x%3D%271%27%20y%3D%276%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%23a9713a%27/%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%271%27%20fill%3D%27%237ccf52%27/%3E%3C/svg%3E") repeat-x;border-bottom:2px solid #000}
+.mc-dlg>div>p,.mc-dlg>div>input{flex:0 0 100%;margin:0 0 4px}
+.mc-dlg p{font:700 15px/1.8 var(--font)}
+.mc-dlg input{height:46px;padding:0 10px;background:#000;color:#fff;border:3px solid;border-color:#373737 #fff #fff #373737;border-radius:0;font:600 16px var(--font);outline:0}
+.mc-dlg input:focus{border-color:#ffd83d}
+.mc-dlg>div>button.mc-btn{flex:1 1 0;width:auto;min-width:0;min-height:46px;margin:0;border:2px solid #000;border-radius:0;background:#8b8b8b;color:#fff;box-shadow:inset 2px 2px 0 #c6c6c6,inset -2px -4px 0 #555;font:700 15px var(--font)}
+.mc-dlg>div>button.mc-btn.primary{background:#4c9a2a;box-shadow:inset 2px 2px 0 #7fcf58,inset -2px -4px 0 #2c5e17;}
+.mc-dlg>div>button.mc-btn:active{transform:translateY(2px)}
+@keyframes dlgIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+#mcProgress{position:fixed;top:auto;bottom:22px;left:0;right:0;margin:0 auto;transform:none;z-index:999;width:min(92vw,360px);box-sizing:border-box;background:var(--green);color:#fff;padding:12px 18px 14px;border:2px solid #000;border-radius:var(--radius);box-shadow:0 4px 0 var(--green-line);font-weight:700;font-size:15.5px;text-align:center}
+#mcProgress canvas{display:block;width:100%;margin-top:6px;image-rendering:pixelated}
+/* ظهور ناعم للكروت */
+.mod-card.pre{opacity:0;transform:translateY(22px)}
+.mod-card.seen{animation:cardIn .42s ease-out both}
+@keyframes cardIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+#galleryCount{position:absolute;top:8px;inset-inline-start:8px;z-index:3;background:rgba(0,0,0,.7);color:#fff;border-radius:6px;padding:2px 9px;font:700 13px var(--font);direction:ltr;pointer-events:none}
+#galleryCount:empty{display:none}
+.card-tags .chip.upd{background:#2f6fe0;border-color:#000;color:#fff}
+.mod-card.paid{border:3px solid #ffcf4d;animation-name:goldGlow;box-shadow:0 0 0 2px #7a5200,0 0 14px rgba(255,200,50,.55)}
+.mod-card.paid{overflow:hidden}
+.mod-card.paid{position:relative}.mod-card.paid.seen{animation:cardIn .42s ease-out both}
+#modGalleryThumbs,#galleryDots{direction:ltr}
+#galleryCount{inset-inline-start:auto;left:8px}
+#galleryPrev{right:10px;left:auto}#galleryNext{left:10px;right:auto}
+.gallery-nav{padding:0}.gallery-nav svg,.gallery-nav i{width:18px!important;height:18px!important}
+button,.mod-card,.mode-tab,.cat-chip{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mod-card{transition:transform .12s ease}.mod-card:active{transform:scale(.985)}
+.page.active{animation-duration:.18s}
+/* نافذة "وصلنا بلاغك" (تصميم صاحب الموقع) */
+.brk-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.7);font-family:'Baloo Bhaijaan 2',system-ui,sans-serif}
+.brk-overlay[hidden]{display:none}
+.brk-paper{position:relative;width:100%;max-width:380px;max-height:100%;overflow:auto;padding:36px 32px 36px;text-align:center;color:#4a3b22;animation:brk-pop .25s steps(4)}
+.brk-paper canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
+.brk-paper{isolation:isolate;filter:drop-shadow(0 8px 0 rgba(0,0,0,.45))}
+.brk-check{width:64px;height:64px;margin:0 auto 10px;display:block}
+.brk-paper h2{margin:0 0 4px;font-size:28px;font-weight:800}
+.brk-paper p{margin:0 0 20px;font-size:17px;line-height:1.6;color:#6b5a3c}
+.brk-btn{--edge:#3d2a14;--face:#7a5530;--light:#a67c4a;--dark:#553a1f;--text:#ffe9b0;--p:4px;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;box-sizing:border-box;margin-top:12px;padding:0 12px 4px;border:0;background:none;font:800 20px 'Baloo Bhaijaan 2',system-ui,sans-serif;color:var(--text);text-decoration:none;text-shadow:0 2px 0 rgba(0,0,0,.45);cursor:pointer}
+/* زوايا مدرجة بالبكسل: ::before للإطار و ::after للوجه */
+.brk-btn::before,.brk-btn::after{content:"";position:absolute;z-index:-1;clip-path:polygon(0 var(--p),var(--p) var(--p),var(--p) 0,calc(100% - var(--p)) 0,calc(100% - var(--p)) var(--p),100% var(--p),100% calc(100% - var(--p)),calc(100% - var(--p)) calc(100% - var(--p)),calc(100% - var(--p)) 100%,var(--p) 100%,var(--p) calc(100% - var(--p)),0 calc(100% - var(--p)))}
+.brk-btn::before{inset:0;background:var(--edge)}
+.brk-btn::after{inset:var(--p);background:var(--face);box-shadow:inset 0 3px 0 var(--light),inset 0 -5px 0 var(--dark)}
+.brk-btn:hover{filter:brightness(1.08)}
+.brk-btn:active{transform:translateY(3px)}
+.brk-btn:focus-visible{outline:3px dashed #ffe9b0;outline-offset:3px}
+.brk-later{--face:#c9ae7c;--light:#e6d2a6;--dark:#a48a5c;--edge:#6e5a39;--text:#4a3418;text-shadow:0 2px 0 rgba(255,255,255,.35)}
+.brk-btn svg{width:28px;height:21px}
+.brk-line{height:4px;margin:0 8px 6px;background:repeating-linear-gradient(90deg,#97876a 0 8px,transparent 8px 12px)}
+@keyframes brk-pop{from{transform:scale(.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){.brk-paper{animation:none}}
+/* حركة ناعمة لنافذة البلاغ */
+.brk-overlay{animation:brk-fade .22s ease-out both}
+.brk-paper{animation:brk-in .38s cubic-bezier(.2,.9,.3,1.15) both;will-change:transform,opacity}
+.brk-check{animation:brk-check .4s cubic-bezier(.2,.9,.3,1.4) .14s both}
+.brk-btn{transition:transform .12s ease,filter .15s ease}
+.brk-btn:active{transform:translateY(3px) scale(.985)}
+.brk-overlay.closing{animation:brk-fade .18s ease-in reverse both;pointer-events:none}
+.brk-overlay.closing .brk-paper{animation:brk-out .18s ease-in both}
+@keyframes brk-fade{from{opacity:0}to{opacity:1}}
+@keyframes brk-in{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes brk-out{to{opacity:0;transform:translateY(20px) scale(.95)}}
+@keyframes brk-check{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.brk-overlay,.brk-paper,.brk-check,.brk-overlay.closing .brk-paper{animation:none!important}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -857,7 +924,7 @@ body.kb-open #fmtList .grp{padding:3px 0}
       <span class="acct-coins"><span class="coin-ico" aria-hidden="true"></span><span id="acctCoinAmount">0</span><span class="acct-mc">MC</span></span>
     </div>
     <div class="search-wrap" id="searchWrap">
-      <datalist id="modNames"></datalist><input id="searchInput" list="modNames" autocomplete="off" type="text" placeholder="ابحث عن مود..." onkeydown="if(event.key==='Enter')doSearch()" onfocus="openSearchFilters()">
+      <datalist id="modNames"></datalist><input id="searchInput" list="modNames" autocomplete="off" type="text" placeholder="ابحث عن مود..." onkeydown="if(event.key==='Enter')doSearch()">
       <button class="mc-btn mc-btn-plain" id="searchFilterToggle" onclick="toggleSearchFilters()" title="فلاتر البحث"><i data-lucide="sliders-horizontal" class="icon-sm"></i></button>
       <button class="mc-btn mc-btn-plain" onclick="doSearch()"><i data-lucide="search" class="icon-sm"></i> بحث</button>
       <div class="search-filters-panel" id="searchFiltersPanel">
@@ -900,6 +967,7 @@ body.kb-open #fmtList .grp{padding:3px 0}
 <div class="sheet" id="moreSheet">
   <button class="mc-btn auth-nav-btn" onclick="toggleSheet();handleAuthNavClick()"><i data-lucide="key" class="icon-sm"></i> دخول / تسجيل</button>
   <button class="mc-btn" onclick="toggleSheet();go('contact')" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;"><i data-lucide="mail" class="icon-sm"></i> <span>تواصل مع صاحب الموقع</span></button>
+  <a class="mc-btn" href="https://discord.gg/uWyzAnwj5" target="_blank" rel="noopener" onclick="toggleSheet()" style="text-decoration:none;display:flex;align-items:center;justify-content:center;background:#5865F2;color:#fff;"><span>اطلب مود من سيرفر ديسكورد</span></a>
   <button class="mc-btn admin-nav-btn" onclick="toggleSheet();go('admin')" style="display:none;"><i data-lucide="shield" class="icon-sm"></i> لوحة الإدارة</button>
 </div>
 
@@ -953,30 +1021,6 @@ body.kb-open #fmtList .grp{padding:3px 0}
   </div>
 </div>
 
-<div class="modal-overlay" id="requestDetailOverlay" onclick="closeRequestDetail()"></div>
-<div class="modal-card" id="requestDetailModal" role="dialog" aria-modal="true">
-  <div class="modal-head">
-    <h3 id="requestDetailTitle">تفاصيل الطلب</h3>
-    <button type="button" class="modal-close" onclick="closeRequestDetail()" title="إغلاق"><i data-lucide="x" class="icon-sm"></i></button>
-  </div>
-  <div id="requestDetailBody" style="display:flex;flex-direction:column;gap:10px;">
-    <div style="display:flex;justify-content:space-between;gap:8px;">
-      <b id="requestDetailUser"></b>
-      <span style="color:var(--muted);font-size:13px;" id="requestDetailDate"></span>
-    </div>
-    <div style="color:var(--green-light);font-size:13px;" id="requestDetailType"></div>
-    <div style="white-space:pre-wrap;" id="requestDetailDesc"></div>
-    <img id="requestDetailImage" style="display:none;max-width:100%;border-radius:8px;border:2px solid #000;">
-    <div id="requestDetailExistingReply" style="display:none;background:var(--panel-3);border:2px solid var(--green-line);border-radius:8px;padding:10px;font-size:13px;"></div>
-  </div>
-  <div class="field full" style="margin-top:14px;"><label>ردك</label><textarea id="requestDetailReplyInput" placeholder="اكتب ردك هنا..." style="min-height:80px;"></textarea></div>
-  <div style="display:flex;gap:8px;">
-    <button class="mc-btn primary" style="width:auto;" id="requestDetailSendBtn" onclick="replyToModRequest()"><i data-lucide="send" class="icon-sm"></i> إرسال الرد</button>
-    <button class="mc-btn danger" style="width:auto;" id="requestDetailDeleteBtn" onclick="deleteModRequest()"><i data-lucide="trash-2" class="icon-sm"></i> حذف الطلب</button>
-    <button class="mc-btn" style="width:auto;" onclick="closeRequestDetail()"><i data-lucide="x" class="icon-sm"></i> إغلاق</button>
-  </div>
-</div>
-
 <main>
 
   <!-- ============ HOME ============ -->
@@ -1016,6 +1060,7 @@ body.kb-open #fmtList .grp{padding:3px 0}
           <button class="gallery-nav prev" id="galleryPrev" style="display:none;" onclick="galleryStep(1)"><i data-lucide="chevron-right"></i></button>
           <button class="gallery-nav next" id="galleryNext" style="display:none;" onclick="galleryStep(-1)"><i data-lucide="chevron-left"></i></button>
           <div class="gallery-dots" id="galleryDots"></div>
+          <div id="galleryCount"></div>
         </div>
         <div class="gallery-thumbs" id="modGalleryThumbs"></div>
         <div class="video-embed" id="modVideoEmbed" style="display:none;"></div>
@@ -1062,6 +1107,7 @@ body.kb-open #fmtList .grp{padding:3px 0}
           <button class="mc-btn icon-only" onclick="shareMod()" title="مشاركة المود"><i data-lucide="share-2" class="icon-sm"></i></button>
         </div>
         <button class="mc-btn big" style="margin-top:10px;" onclick="reportMod()"><i data-lucide="flag" class="icon-sm"></i> <span>إبلاغ</span></button>
+        <button class="mc-btn big" style="margin-top:10px;" onclick="reportBroken()"><span>⚠️ المود ما اشتغل</span></button>
         <div class="mod-actions-row" style="margin-top:10px;">
           <button class="mc-btn big grow" id="modEditBtn" style="display:none;" onclick="editMod()"><i data-lucide="pencil" class="icon-sm"></i> تعديل مودي</button>
           <button class="mc-btn danger big grow" id="modDeleteBtn" style="display:none;" onclick="deleteOwnMod()"><i data-lucide="trash-2" class="icon-sm"></i> حذف مودي</button>
@@ -1274,11 +1320,7 @@ body.kb-open #fmtList .grp{padding:3px 0}
   </section>
 
   <!-- ============ MY MOD REQUESTS ============ -->
-  <section id="page-myrequests" class="page">
-    <button class="mc-btn" onclick="go('profile')"><i data-lucide="arrow-right" class="icon-sm"></i> رجوع</button>
-    <div class="section-title"><i data-lucide="send" class="icon-md"></i> طلباتي</div>
-    <div id="myRequestsList"></div>
-  </section>
+  
 
   <!-- ============ PUBLIC USER PROFILE (view any user) ============ -->
   <section id="page-userprofile" class="page">
@@ -1320,14 +1362,6 @@ body.kb-open #fmtList .grp{padding:3px 0}
     <div id="adminWeekly" style="margin-bottom:20px"></div>
     <button class="mc-btn primary" style="margin-top:6px;" onclick="downloadBackup()"><i data-lucide="database-backup" class="icon-sm"></i> تنزيل نسخة احتياطية من البيانات</button>
 
-    <h3 style="font-size:15px;color:var(--green-light);margin-top:34px;">طلبات المودات (اطلب مود)</h3>
-    <div class="admin-list-pager" id="adminRequestsList"></div>
-    <div class="admin-list-nav">
-      <button type="button" class="mc-btn pager-arrow" onclick="pagerNav('adminRequestsList','adminRequestsDots',-1)" title="السابق"><i data-lucide="chevron-right" class="icon-sm"></i></button>
-      <div class="admin-list-dots" id="adminRequestsDots"></div>
-      <button type="button" class="mc-btn pager-arrow" onclick="pagerNav('adminRequestsList','adminRequestsDots',1)" title="التالي"><i data-lucide="chevron-left" class="icon-sm"></i></button>
-    </div>
-
     <h3 style="font-size:15px;color:var(--green-light);margin-top:34px;">بلاغات بانتظار المراجعة</h3>
     <table class="admin-table">
       <thead><tr><th>المود المبلّغ عنه</th><th>السبب</th><th>إجراءات</th></tr></thead>
@@ -1367,50 +1401,17 @@ body.kb-open #fmtList .grp{padding:3px 0}
   </section>
 
   <!-- ============ CONTACT US ============ -->
-  <section id="page-request" class="page">
-    <button class="mc-btn" onclick="go('home')"><i data-lucide="arrow-right" class="icon-sm"></i> رجوع</button>
-    <div class="section-title"><i data-lucide="send" class="icon-md"></i> اطلب مود</div>
-    <p style="color:var(--muted);margin-top:-10px;margin-bottom:22px;">اختر نوع طلبك واملأ التفاصيل، وراح توصلني مباشرة وبتواصل معك.</p>
-    <div class="dark-panel">
-      <form onsubmit="submitModRequest(event)">
-        <div class="form-grid">
-          <div class="field full" id="reqNameField" style="display:none;">
-            <label><i data-lucide="user" class="icon-sm"></i> اسمك أو طريقة تواصل (عشان أرجعلك)</label>
-            <input type="text" id="reqName" placeholder="مثلاً: اسمك أو حسابك بتيليجرام">
-          </div>
-          <div class="field full">
-            <label><i data-lucide="list-checks" class="icon-sm"></i> نوع الطلب</label>
-            <select id="reqType" required>
-              <option value="">اختر نوع الطلب</option>
-              <option value="create">مود أصنعه لك من الصفر</option>
-              <option value="arabize">مود أعرّبه لك</option>
-              <option value="find">مود أجده لك وأنشره</option>
-            </select>
-          </div>
-          <div class="field full">
-            <label><i data-lucide="file-text" class="icon-sm"></i> وصف طلبك (اسم المود، تفاصيله، أي روابط مرجعية)</label>
-            <textarea id="reqDesc" required placeholder="مثلاً: أبي مود يضيف سيوف نارية، شفته بفيديو هنا..." style="min-height:130px;"></textarea>
-          </div>
-          <div class="field full">
-            <label><i data-lucide="image" class="icon-sm"></i> صورة توضيحية (اختياري)</label>
-            <label class="dropzone" for="reqImage" id="reqImageLabel"><i data-lucide="image" class="icon-md"></i> اضغط لاختيار صورة</label>
-            <input type="file" id="reqImage" accept="image/*" style="display:none;">
-          </div>
-        </div>
-        <button type="submit" class="mc-btn primary big" style="margin-top:18px;width:100%;"><i data-lucide="send" class="icon-sm"></i> إرسال الطلب</button>
-      </form>
-    </div>
-  </section>
+  
 
   <section id="page-contact" class="page">
     <button class="mc-btn" onclick="go('home')"><i data-lucide="arrow-right" class="icon-sm"></i> رجوع</button>
     <div class="section-title"><i data-lucide="mail" class="icon-md"></i> تواصل معنا</div>
     <div class="dark-panel" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;">
       <p style="color:var(--muted);max-width:420px;">
-        عندك سؤال، اقتراح، أو مشكلة بمود رفعته؟ تواصل مباشرة مع صاحب الموقع عبر إنستغرام.
+        عندك سؤال، اقتراح، أو مشكلة بمود رفعته؟ تواصل مباشرة مع صاحب الموقع عبر ديسكورد.
       </p>
-      <a class="mc-btn primary big" href="https://www.instagram.com/amineamin6525?igsh=b3A2Y2txeGJjbnMx" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
-        <i data-lucide="instagram" class="icon-sm"></i> راسلنا على إنستغرام
+      <a class="link-btn link-btn-discord" href="https://discord.gg/uWyzAnwj5" target="_blank" rel="noopener" style="max-width:320px;text-decoration:none;">
+        <span class="link-btn-label">انضم على ديسكورد</span><span class="link-btn-icon-slot"></span>
       </a>
     </div>
   </section>
@@ -1602,6 +1603,9 @@ function detectDefaultLang(){
 }
 let currentLang = localStorage.getItem('mobymc_lang') || detectDefaultLang();
 const STATIC_I18N = {
+  'وصلنا بلاغك':'Report received','تعال سيرفر ديسكورد حتى نساعدك تشغّل المود.':'Join our Discord and we will help you get the mod working.','افتح ديسكورد':'Open Discord','لاحقاً':'Later',
+  '⚠️ المود ما اشتغل':'⚠️ Mod not working','اطلب مود من سيرفر ديسكورد':'Request a mod on our Discord','⚠️ اسم المستخدم ما يقبل الرموز':'⚠️ Username cannot contain','⚠️ تعذّر الإرسال، جرّب لاحقاً':'⚠️ Could not send, try later','وصلنا بلاغك ✅ تعال سيرفر ديسكورد حتى نساعدك. تفتحه هلأ؟':'Report received ✅ Join our Discord so we can help. Open it now?',
+  'محدّث':'Updated','صوت الأزرار: شغّال':'Button sound: on','صوت الأزرار: مطفي':'Button sound: off',
   'جديد':'New','مدفوع':'Paid','يعمل على ماين كرافت ':'Works on Minecraft ','حجم الملف ':'File size ','الكل':'All','ترتيب حسب':'Sort by','للأعلى':'Back to top',
   "طرق الحصول على MC":"Ways to get MC","اضغط لمعرفة كيف تشحن رصيدك":"Tap to see how to top up your balance",
   "المودات المدفوعة":"Paid Mods","لا توجد مودات مدفوعة بعد":"No paid mods yet","رصيدك":"Your balance","رصيدك من العملة":"Your coin balance",
@@ -1727,7 +1731,7 @@ const STATIC_I18N = {
   "⚠️ يرجى كتابة شو تغير بهذا التحديث":"⚠️ Please describe what changed in this update",
   "تواصل مع صاحب الموقع":"Contact the Site Owner",
   "تواصل معنا":"Contact Us",
-  "عندك سؤال، اقتراح، أو مشكلة بمود رفعته؟ تواصل مباشرة مع صاحب الموقع عبر إنستغرام.":"Have a question, suggestion, or an issue with a mod you uploaded? Reach out directly to the site owner on Instagram.",
+  "عندك سؤال، اقتراح، أو مشكلة بمود رفعته؟ تواصل مباشرة مع صاحب الموقع عبر ديسكورد.":"Have a question, suggestion, or an issue with a mod you uploaded? Reach out directly to the site owner on Discord.",
   "راسلنا على إنستغرام":"Message us on Instagram",
   "⚠️ نوع هذا الملف غير مسموح به لأسباب أمنية":"⚠️ This file type isn't allowed for security reasons",
   "نوع هذا الملف غير مسموح به لأسباب أمنية":"This file type isn't allowed for security reasons",
@@ -2027,7 +2031,6 @@ function showToast(msg){
 
 /* ============ STATE ============ */
 let MODS = [];
-let ADMIN_REQUESTS_CACHE = [];
 let currentUser = null;   // {id, email, username, role, approved}
 let currentMod = null;
 let currentCategory = "الكل";
@@ -2253,6 +2256,7 @@ async function confirmResetCode(){
 }
 async function registerUser(){
   const username = document.getElementById('registerUsername').value.trim();
+  if(/["'<>\\]/.test(username)){ showToast(ss('⚠️ اسم المستخدم ما يقبل الرموز') + ' " \' < > \\'); return; }
   const email = document.getElementById('registerEmail').value.trim();
   const password = document.getElementById('registerPassword').value;
   if(!username || !email || !password){ showToast(ss('يرجى تعبئة كل الحقول')); return; }
@@ -2316,6 +2320,7 @@ function refreshAuthNav(){
 }
 
 /* ============ FETCH MODS (RLS decides what each viewer can see) ============ */
+const UPDATED_MODS = new Set();
 let modsLoadSeq = 0, modsLoadedOnce = false;
 async function refreshMods(){
   const seq = ++modsLoadSeq;
@@ -2356,7 +2361,7 @@ function modCard(m){
   const tagsHtml = (m.tags||[]).slice(0,3).map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join('');
   const shortDesc = twoSentences(stripHtml(m.desc||''));
   const dateStr = formatModDate(m.createdAt);
-  return `<div class="mod-card" onclick="openMod(${m.id})">
+  return `<div class="mod-card${m.isPaid?' paid':''}" onclick="openMod(${m.id})">
     <div class="card-author-row">
       ${(m.isMine || m.isTranslator) ? `
       <div class="card-author-left" onclick="event.stopPropagation();viewUserProfile('${m.authorId}')">
@@ -2379,7 +2384,7 @@ function modCard(m){
       ${thumb}
     </div>
     <div class="mod-body">
-      <div class="card-tags">${Date.now()-new Date(m.createdAt)<6048e5?`<span class="chip">${ss('جديد')}</span>`:''}${m.isPaid?`<span class="chip">${ss('مدفوع')}</span>`:''}${m.mcVersion?`<span class="chip">Minecraft ${escapeHtml(m.mcVersion)}</span>`:''}${tagsHtml||''}</div>
+      <div class="card-tags">${UPDATED_MODS.has(m.id)?`<span class="chip upd">${ss('محدّث')}</span>`:''}${Date.now()-new Date(m.createdAt)<6048e5?`<span class="chip">${ss('جديد')}</span>`:''}${m.isPaid?`<span class="chip">${ss('مدفوع')}</span>`:''}${m.mcVersion?`<span class="chip">Minecraft ${escapeHtml(m.mcVersion)}</span>`:''}${tagsHtml||''}</div>
       <div class="name" data-tx>${escapeHtml(m.name)}</div>
       ${shortDesc ? `<div class="card-desc" data-tx>${escapeHtml(shortDesc)}</div>` : ''}
       ${m.isPaid ? (MY_PURCHASES.has(m.id)
@@ -2426,7 +2431,7 @@ function updateModFavBtn(){
   const isFav = FAVORITES.has(currentMod.id);
   btn.title = ss(isFav ? 'إزالة من المفضلة' : 'إضافة للمفضلة');
   icon.style.color = isFav ? 'var(--red)' : '';
-  icon.style.fill = isFav ? 'var(--red)' : 'none';
+  icon.style.fill = isFav ? 'var(--red)' : 'currentColor';
   if(isFav){ icon.style.animation='none'; void icon.offsetWidth; icon.style.animation='heartPop .3s var(--ease)'; }
 }
 function renderFavoritesGrid(){
@@ -2930,7 +2935,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const ed=document.getElementById('upDesc'), bar=document.getElementById('rteToolbar');
   let saved=null;
   document.addEventListener('selectionchange',()=>{ const g=getSelection(); if(g.rangeCount && ed.contains(g.anchorNode)) saved=g.getRangeAt(0).cloneRange(); });
-  const restore=()=>{ ed.focus({preventScroll:true}); if(saved){ const g=getSelection(); g.removeAllRanges(); g.addRange(saved); } };
+  const restore=()=>{ const sel=getSelection(); if(document.activeElement===ed && sel.rangeCount && ed.contains(sel.anchorNode)) return; ed.focus({preventScroll:true}); if(saved){ const g=getSelection(); g.removeAllRanges(); g.addRange(saved); } };
   const make=(tag,id)=>{ const el=document.createElement(tag); el.id=id; document.body.appendChild(el); el.addEventListener('pointerdown',e=>e.preventDefault()); el.addEventListener('mousedown',e=>e.preventDefault()); return el; };
   const colors=make('div','fmtColors'), list=make('div','fmtList'), fab=make('button','fmtFab');
   fab.type='button'; fab.textContent='Aa'; fab.title='تنسيق الخط';
@@ -2988,6 +2993,120 @@ document.addEventListener('DOMContentLoaded',()=>{
   (vv||window).addEventListener('resize',place); vv&&vv.addEventListener('scroll',place);
   addEventListener('resize',place); place();
 });
+document.addEventListener('DOMContentLoaded',()=>{
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io=new IntersectionObserver(list=>list.forEach(e=>{ if(!e.isIntersecting) return; e.target.classList.replace('pre','seen'); io.unobserve(e.target); }),{threshold:.05});
+  const watch=()=>document.querySelectorAll('.mod-card:not(.pre):not(.seen)').forEach(c=>{ c.classList.add('pre'); io.observe(c); });
+  let queued=false;
+  new MutationObserver(()=>{ if(queued) return; queued=true; requestAnimationFrame(()=>{ queued=false; watch(); }); }).observe(document.body,{childList:true,subtree:true}); watch();
+});
+document.addEventListener('DOMContentLoaded',()=>{
+  // المودات اللي نزلت إلها نسخة جديدة بآخر 14 يوم
+  sb.from('mod_versions').select('mod_id').gte('created_at', new Date(Date.now()-14*864e5).toISOString()).then(({data})=>{
+    if(!data || !data.length) return;
+    data.forEach(v=>UPDATED_MODS.add(v.mod_id));
+    const w=setInterval(()=>{ if(modsLoadedOnce){ clearInterval(w); renderGrids(); refreshIcons(); } },150);
+  });
+
+});
+async function reportBroken(){
+  if(!currentMod) return;
+  const { data, error } = await sb.rpc('report_broken_mod', { p_mod_id: currentMod.id });
+  if(error || !data){ showToast(ss('⚠️ تعذّر الإرسال، جرّب لاحقاً')); return; }
+  showReportDone();
+}
+const BROKEN_HTML = `<div class="brk-overlay" id="brokenModal">
+  <div class="brk-paper" role="dialog" aria-modal="true" aria-labelledby="brkTitle">
+    <canvas aria-hidden="true"></canvas>
+    <svg class="brk-check" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="#111" d="M0 0h16v16H0z"/><path fill="#4c9a2a" d="M1 1h14v14H1z"/>
+      <path fill="#80d050" d="M1 1h14v1H2v13H1z"/><path fill="#2e6018" d="M14 2h1v13H2v-1h12z"/>
+      <path fill="#fff" d="M3 8h2v1h1v1h1V9h1V8h1V7h1V6h1V5h2v2h-1v1h-1v1h-1v1H9v1H8v1H6v-1H5v-1H4v-1H3z"/>
+    </svg>
+    <h2 id="brkTitle">وصلنا بلاغك</h2>
+    <div class="brk-line"></div>
+    <p>تعال سيرفر ديسكورد حتى نساعدك تشغّل المود.</p>
+    <a class="brk-btn brk-discord" href="https://discord.gg/uWyzAnwj5" target="_blank" rel="noopener"><svg viewBox="0 0 12 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M2 1h3v1h2V1h3v1h1v2h1v4H9V7H3v1H0V4h1V2h1zM3 4v2h2V4zm4 0v2h2V4z"/></svg>افتح ديسكورد</a>
+    <button type="button" class="brk-btn brk-later" data-close>لاحقاً</button>
+  </div>
+</div>`;
+function drawBrokenPaper(){
+  const box = document.querySelector('#brokenModal .brk-paper');
+  if(!box) return;
+  const c = box.querySelector('canvas');
+  const P = 6; // حجم البكسل
+  const w = Math.floor(box.clientWidth / P), h = Math.floor(box.scrollHeight / P);
+  if (!w || !h) return;
+  c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  let s = 7;
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const edge = n => { let d = 1; return Array.from({length:n}, () => {
+    if (rnd() < .25) d = Math.floor(rnd() * 3); return d; }); };
+  const top = edge(w), bot = edge(w), left = edge(h), right = edge(h);
+  const inside = (x,y) => x >= 0 && y >= 0 && x < w && y < h &&
+    y >= top[x] && y < h - bot[x] && x >= left[y] && x < w - right[y];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (!inside(x,y)) continue;
+    const border = !inside(x-1,y) || !inside(x+1,y) || !inside(x,y-1) || !inside(x,y+1);
+    const near = !inside(x-2,y) || !inside(x+2,y) || !inside(x,y-2) || !inside(x,y+2);
+    const soft = !inside(x-4,y) || !inside(x+4,y) || !inside(x,y-4) || !inside(x,y+4);
+    const n = rnd();
+    g.fillStyle = border ? '#7d6a4a' : near ? '#b89f72' : soft ? '#cbb388'
+      : n < .04 ? '#cdb78c' : n > .97 ? '#e0cda5' : '#d8c399';
+    g.fillRect(x,y,1,1);
+  }
+  // شقوق صغيرة في الأطراف
+  g.fillStyle = '#97876a';
+  for (let x = 5; x < w - 5; x += 9) {
+    g.fillRect(x, top[x] + 1, 1, 2);
+    g.fillRect(x + 3, h - bot[x+3] - 3, 1, 2);
+  }
+}
+function closeReportDone(){
+  const box=document.getElementById('brokenModal'); if(!box) return;
+  box.removeAttribute('id'); box.classList.add('closing');
+  setTimeout(()=>box.remove(), 200);
+}
+function showReportDone(){
+  closeReportDone();
+  document.body.insertAdjacentHTML('beforeend', BROKEN_HTML);
+  const box=document.getElementById('brokenModal');
+  box.querySelector('h2').textContent = ss('وصلنا بلاغك');
+  box.querySelector('p').textContent = ss('تعال سيرفر ديسكورد حتى نساعدك تشغّل المود.');
+  const open=box.querySelector('.brk-discord'), later=box.querySelector('[data-close]');
+  open.lastChild.textContent = ss('افتح ديسكورد'); later.textContent = ss('لاحقاً');
+  open.addEventListener('click', closeReportDone); later.onclick = closeReportDone;
+  drawBrokenPaper(); document.fonts.ready.then(drawBrokenPaper);
+}
+addEventListener('resize', ()=>drawBrokenPaper());
+// زر الرجوع بالموبايل يسكّر النافذة أو اللوحة المفتوحة بدل ما يطلع من الصفحة
+(function(){
+  const closers=[
+    ['#brokenModal', ()=>closeReportDone()],
+    ['.mc-dlg', el=>(el.querySelector('button.mc-btn:not(.primary)')||el.querySelector('button')).click()],
+    ['#fmtColors.open', el=>el.classList.remove('open')],
+    ['#fmtList.open', ()=>document.getElementById('fmtFab').click()],
+    ['.modal-card.open', el=>{ const x=el.querySelector('.modal-close'); if(x) x.click(); }],
+    ['.search-filters-panel.open', el=>el.classList.remove('open')],
+    ['.sheet.open', ()=>toggleSheet()]
+  ];
+  const top=()=>{ for(const [q,fn] of closers){ const el=document.querySelector(q); if(el) return [el,fn]; } return null; };
+  let pushed=false, skip=false;
+  const sync=()=>{
+    const open=!!top();
+    if(open && !pushed){ pushed=true; history.pushState({ ...(history.state||{}), overlay:1 }, ''); }
+    else if(!open && pushed){ pushed=false; if(history.state && history.state.overlay){ skip=true; history.back(); } }
+  };
+  addEventListener('popstate', e=>{
+    if(skip){ skip=false; e.stopImmediatePropagation(); return; }
+    if(!pushed) return;
+    e.stopImmediatePropagation(); pushed=false;
+    const t=top(); if(t) t[1](t[0]);
+    setTimeout(sync,0);
+  }, true);
+  document.addEventListener('DOMContentLoaded',()=> new MutationObserver(sync).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']}));
+})();
 async function doSearch(){
   currentSearchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
   pageLatest = 1;
@@ -3103,6 +3222,7 @@ function renderGalleryMain(){
   }
   document.querySelectorAll('#modGalleryThumbs div').forEach((d,i)=>d.classList.toggle('active', i===galleryIndex));
   document.querySelectorAll('#galleryDots span').forEach((d,i)=>d.classList.toggle('active', i===galleryIndex));
+  document.getElementById('galleryCount').textContent = imgs.length>1 ? (galleryIndex+1)+' / '+imgs.length : '';
   refreshIcons();
 }
 function setGalleryIndex(i){ galleryIndex = i; renderGalleryMain(); }
@@ -3111,6 +3231,8 @@ function galleryStep(dir){
   if(!imgs.length) return;
   galleryIndex = (galleryIndex + dir + imgs.length) % imgs.length;
   renderGalleryMain();
+  const el = document.querySelector('#modGalleryMain > img');
+  if(el && el.animate) el.animate([{transform:'translateX('+(dir>0?40:-40)+'px)',opacity:.3},{transform:'none',opacity:1}],{duration:220,easing:'ease-out'});
 }
 (function initGallerySwipe(){
   const box = document.querySelector('.gallery-main');
@@ -3120,7 +3242,7 @@ function galleryStep(dir){
   box.addEventListener('touchend', e=>{
     if(startX===null) return;
     const dx = e.changedTouches[0].clientX - startX;
-    if(Math.abs(dx) > 40){ galleryStep(dx > 0 ? 1 : -1); } // RTL: swipe right = next visually
+    if(Math.abs(dx) > 40){ galleryStep(dx < 0 ? 1 : -1); } // swipe left = next, like the phone gallery
     startX = null;
   }, {passive:true});
 })();
@@ -3217,7 +3339,7 @@ async function deliverFile(url, fileName){
 async function downloadMod(){
   if(!currentMod || downloadMod._dl) return;
   downloadMod._dl = true;
-  try{ await runDownload(); } finally { downloadMod._dl = false; showProgress(null); }
+  try{ await runDownload(); } finally { downloadMod._dl = false; setTimeout(()=>{ if(!downloadMod._dl) showProgress(null); }, 1800); }
 }
 async function runDownload(){
   if(!currentMod) return;
@@ -3262,9 +3384,11 @@ async function runDownload(){
 
   if(m.isPaid){
     if(!token){ showToast(ss('⚠️ تعذّر بدء التحميل، حاول مرة ثانية')); return; }
+    await playXpBar();
     startWorkerDownload(token);
   } else {
     if(!url){ showToast(ss('📦 لا يوجد ملف حزمة مرفوع لهذا المود بعد')); return; }
+    if(!url.startsWith(SUPABASE_URL)) await playXpBar(42);
     const ok = await deliverFile(url, fileName);
     if(!ok) return;
   }
@@ -3273,7 +3397,6 @@ async function runDownload(){
     m.downloads = (m.downloads||0)+1;
     document.getElementById('modDownloads').textContent = formatCount(m.downloads);
   }
-  showToast(ss('📦 جاري تحميل ')+m.name+ss(' ...'));
   addToDownloadHistory(m);
 }
 
@@ -3400,7 +3523,7 @@ async function addComment(){
 
 /* ============ UPLOAD (real files → Supabase Storage, real row → pending review) ============ */
 function fillUploadCategories(){
-  document.getElementById('uploadCategory').innerHTML = CATEGORIES.filter(c=>c.name!=="الكل").map(c=>`<option>${c.name}</option>`).join('');
+  document.getElementById('uploadCategory').innerHTML = CATEGORIES.filter(c=>c.name!=="الكل" && c.name!=='PvP').map(c=>`<option>${c.name}</option>`).join('');
 }
 document.getElementById('upImages') && document.getElementById('upImages').addEventListener('change', function(){
   const preview = document.getElementById('upImagePreview');
@@ -3457,50 +3580,6 @@ function resizeImageFile(file, maxDim = 1280, quality = 0.8){
     img.onerror = ()=>{ URL.revokeObjectURL(url); resolve(file); };
     img.src = url;
   });
-}
-async function submitModRequest(e){
-  e.preventDefault();
-  if(!currentUser){ showToast(ss('⚠️ سجّل الدخول أولًا باش تقدر تبعث طلب مود')); go('auth'); return; }
-  const type = document.getElementById('reqType').value;
-  const desc = document.getElementById('reqDesc').value.trim();
-  const imageFile = document.getElementById('reqImage').files[0];
-  if(!type || !desc){ showToast(ss('يرجى اختيار نوع الطلب وكتابة الوصف')); return; }
-
-  const btn = e.target.querySelector('button[type="submit"]');
-  btn.disabled = true;
-  try{
-    let imageUrl = '';
-    if(imageFile){
-      // نصغّر الصورة قبل الرفع — يسرّع الرفع وإرسالها لتيليجرام بشكل واضح
-      const compressed = await resizeImageFile(imageFile);
-      const path = `requests/${Date.now()}_${sanitizeFileName(compressed.name)}`;
-      const { error: upErr } = await sb.storage.from('mod-images').upload(path, compressed);
-      if(upErr) throw upErr;
-      const { data: pub } = sb.storage.from('mod-images').getPublicUrl(path);
-      imageUrl = pub.publicUrl;
-    }
-    // نبعث الطلب مباشرة عبر Edge Function — يبعث لتيليجرام فورًا بدون طابور انتظار
-    const resp = await fetch(`${SUPABASE_URL}/functions/v1/request-mod`, {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${(await sb.auth.getSession()).data.session?.access_token || SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        type, description: desc, imageUrl: imageUrl || null,
-        userId: currentUser.id,
-        username: currentUser.username
-      })
-    });
-    const result = await resp.json();
-    if(!resp.ok){ throw new Error(result.error || ss('فشل إرسال الطلب')); }
-    showToast(ss('✅ تم إرسال طلبك، بنتواصل معك قريبًا'));
-    e.target.reset();
-    document.getElementById('reqImageLabel').innerHTML = '<i data-lucide="image" class="icon-md"></i> '+ss('اضغط لاختيار صورة');
-    refreshIcons();
-    go('home');
-  } catch(err){
-    showToast('⚠️ '+(err.message || ss('فشل إرسال الطلب')));
-  } finally {
-    btn.disabled = false;
-  }
 }
 
 /* ============ EDIT MOD ============ */
@@ -3773,7 +3852,9 @@ function editMod(){
   editingModId = currentMod.id;
   document.getElementById('upName').value = currentMod.name || '';
   document.getElementById('upMcVersion').value = currentMod.mcVersion || '';
-  document.getElementById('uploadCategory').value = currentMod.cat || '';
+  const catSel = document.getElementById('uploadCategory');
+  if(currentMod.cat && ![...catSel.options].some(o=>o.value===currentMod.cat)) catSel.add(new Option(currentMod.cat, currentMod.cat));
+  catSel.value = currentMod.cat || '';
   document.getElementById('upTags').value = (currentMod.tags||[]).join(', ');
   document.getElementById('upDesc').innerHTML = currentMod.desc || '';
   document.getElementById('upVideo').value = currentMod.videoUrl || '';
@@ -4100,29 +4181,7 @@ function renderAdmin(){
   document.getElementById('adminStatPending').textContent = pending.length;
   document.getElementById('adminStatDownloads').textContent = formatCount(published.reduce((s,m)=>s+(m.downloads||0),0));
 
-  sb.from('mod_requests').select('*').order('created_at',{ascending:false}).then(({data, error})=>{
-    if(error){
-      // الجدول ما زال ما تعملش فهذا المشروع — نخفي القسم بدل ما نكسر الصفحة
-      document.getElementById('adminRequestsList').innerHTML = '<p style="color:var(--muted);text-align:center;">'+ss('لا توجد طلبات بعد')+'</p>';
-      return;
-    }
-    ADMIN_REQUESTS_CACHE = data;
-    paginateAdminList('adminRequestsList', 'adminRequestsDots', data, r=>{
-      const dateStr = formatModDate(r.created_at);
-      const typeLabel = { create: ss('مود من الصفر'), arabize: ss('تعريب مود'), find: ss('إيجاد ونشر مود') }[r.type] || r.type;
-      const statusDot = r.admin_reply
-        ? `<span style="color:var(--green-light);font-size:12px;">● ${ss('تم الرد')}</span>`
-        : `<span style="color:var(--gold);font-size:12px;">● ${ss('بانتظار الرد')}</span>`;
-      return `<div class="admin-row" onclick="openRequestDetail(${r.id})" style="cursor:pointer;">
-        <div style="flex:1;min-width:0;">
-          <div class="admin-row-name">${escapeHtml(r.username)} — ${escapeHtml(typeLabel)}</div>
-          <div class="admin-row-sub">${dateStr||''} · ${statusDot}</div>
-        </div>
-        <i data-lucide="chevron-left" class="icon-sm"></i>
-      </div>`;
-    }, ss('لا توجد طلبات بعد'));
-    refreshIcons();
-  });
+  
 
   sb.from('reports').select('*').eq('status','pending').order('created_at',{ascending:false}).then(({data, error})=>{
     if(error){
@@ -4213,96 +4272,6 @@ async function deleteUserAccount(userId, username){
     showToast('⚠️ '+err.message);
   }
 }
-let currentRequestDetailId = null;
-function openRequestDetail(id){
-  const r = ADMIN_REQUESTS_CACHE.find(x=>x.id===id);
-  if(!r) return;
-  currentRequestDetailId = id;
-  const typeLabel = { create: ss('مود من الصفر'), arabize: ss('تعريب مود'), find: ss('إيجاد ونشر مود') }[r.type] || r.type;
-  document.getElementById('requestDetailUser').textContent = r.username;
-  document.getElementById('requestDetailDate').textContent = formatModDate(r.created_at) || '';
-  document.getElementById('requestDetailType').textContent = typeLabel;
-  document.getElementById('requestDetailDesc').textContent = r.description;
-  const img = document.getElementById('requestDetailImage');
-  if(r.image_url){ img.src = r.image_url; img.style.display = 'block'; } else { img.style.display = 'none'; img.removeAttribute('src'); }
-  const existingReply = document.getElementById('requestDetailExistingReply');
-  if(r.admin_reply){ existingReply.innerHTML = `<b>${ss('ردك السابق')}:</b> ${escapeHtml(r.admin_reply)}`; existingReply.style.display = 'block'; }
-  else { existingReply.style.display = 'none'; }
-  document.getElementById('requestDetailReplyInput').value = r.admin_reply || '';
-  document.getElementById('requestDetailModal').classList.add('open');
-  document.getElementById('requestDetailOverlay').classList.add('open');
-  refreshIcons();
-}
-function closeRequestDetail(){
-  currentRequestDetailId = null;
-  document.getElementById('requestDetailModal').classList.remove('open');
-  document.getElementById('requestDetailOverlay').classList.remove('open');
-}
-async function replyToModRequest(){
-  const id = currentRequestDetailId;
-  if(!id) return;
-  const reply = document.getElementById('requestDetailReplyInput').value.trim();
-  if(!reply){ showToast(ss('⚠️ اكتب ردك أولاً')); return; }
-  const { error } = await sb.from('mod_requests').update({
-    admin_reply: reply, replied_at: new Date().toISOString(), seen: false
-  }).eq('id', id);
-  if(error){ showToast('⚠️ '+error.message); return; }
-  showToast(ss('✅ تم إرسال الرد'));
-  closeRequestDetail();
-  renderAdmin();
-}
-async function deleteModRequest(){
-  const id = currentRequestDetailId;
-  if(!id) return;
-  if(!await mcConfirm(ss('متأكد بغيتي تحذف هاد الطلب؟'))) return;
-  const { error } = await sb.from('mod_requests').delete().eq('id', id);
-  if(error){ showToast('⚠️ '+error.message); return; }
-  showToast(ss('✅ تم حذف الطلب'));
-  closeRequestDetail();
-  renderAdmin();
-}
-async function loadMyRequestsBadge(){ return;
-  const badge = document.getElementById('myRequestsBadge');
-  if(!currentUser){ badge.style.display = 'none'; return; }
-  const { data, error } = await sb.from('mod_requests').select('id')
-    .eq('user_id', currentUser.id).eq('seen', false).not('admin_reply','is',null);
-  if(error || !data || !data.length){ badge.style.display = 'none'; return; }
-  badge.textContent = data.length;
-  badge.style.display = 'flex';
-}
-async function openMyRequests(){
-  if(!currentUser){ showToast(ss('⚠️ سجّل الدخول أولًا')); go('auth'); return; }
-  go('myrequests');
-  const { data, error } = await sb.from('mod_requests').select('*')
-    .eq('user_id', currentUser.id).order('created_at',{ascending:false});
-  const wrap = document.getElementById('myRequestsList');
-  if(error || !data || !data.length){
-    wrap.innerHTML = '<p style="color:var(--muted);text-align:center;">'+ss('ما بعثتش أي طلب بعد')+'</p>';
-    return;
-  }
-  const typeLabels = { create: ss('مود من الصفر'), arabize: ss('تعريب مود'), find: ss('إيجاد ونشر مود') };
-  wrap.innerHTML = data.map(r=>{
-    const dateStr = formatModDate(r.created_at);
-    const statusHtml = r.admin_reply
-      ? `<div style="background:var(--panel-3);border:2px solid var(--green-line);border-radius:8px;padding:10px;margin-top:8px;"><b>${ss('الرد')}:</b> ${escapeHtml(r.admin_reply)}</div>`
-      : `<div style="color:var(--gold);margin-top:8px;font-size:13px;"><i data-lucide="clock" class="icon-sm"></i> ${ss('بانتظار الرد')}</div>`;
-    return `<div class="dark-panel" style="margin-bottom:12px;">
-      <div style="display:flex;justify-content:space-between;gap:8px;">
-        <b>${escapeHtml(typeLabels[r.type]||r.type)}</b>
-        <span style="color:var(--muted);font-size:13px;">${dateStr||''}</span>
-      </div>
-      <p style="white-space:pre-wrap;margin:6px 0;">${escapeHtml(r.description)}</p>
-      ${statusHtml}
-    </div>`;
-  }).join('');
-  refreshIcons();
-  // نعلّم الردود إنها تشافت باش يختفي إشعار العدد
-  const unseenIds = data.filter(r=>r.admin_reply && !r.seen).map(r=>r.id);
-  if(unseenIds.length){
-    await sb.from('mod_requests').update({ seen: true }).in('id', unseenIds);
-    loadMyRequestsBadge();
-  }
-}
 async function approveMod(id){
   const m = MODS.find(x=>x.id===id);
   if(!m) return;
@@ -4338,6 +4307,7 @@ function mcDialog(msg, input){
     o.innerHTML = `<div role="dialog" aria-modal="true"><p></p>${input!==null?'<input dir="auto">':''}<button class="mc-btn primary">${ss('موافق')}</button> <button class="mc-btn">${ss('إلغاء')}</button></div>`;
     o.querySelector('p').textContent = msg;
     const f = o.querySelector('input'); if(f) f.value = input;
+    if(f && /رابط|link/i.test(msg)){ f.placeholder='https://'; f.dir='ltr'; f.inputMode='url'; }
     const [ok, no] = o.querySelectorAll('button');
     const close = v=>{ o.remove(); done(v); };
     ok.onclick = ()=>close(f ? f.value : true);
@@ -4348,13 +4318,35 @@ function mcDialog(msg, input){
 }
 const mcConfirm = msg => mcDialog(msg, null);
 const mcPrompt = (msg, value='') => mcDialog(msg, value);
+// بار الخبرة متل ماين كرافت (182×5) وفوقه رقم النسبة بخط البكسل
+const XP_DIGITS = ["01110 10001 10011 10101 11001 10001 01110","00100 01100 00100 00100 00100 00100 11111","01110 10001 00001 00110 01000 10000 11111","01110 10001 00001 00110 00001 10001 01110","00011 00101 01001 10001 11111 00001 00001","11111 10000 11110 00001 00001 10001 01110","00110 01000 10000 11110 10001 10001 01110","11111 10001 00001 00010 00100 00100 00100","01110 10001 10001 01110 10001 10001 01110","01110 10001 10001 01111 00001 00010 01100"].map(d=>d.split(' '));
+const XP_FULL = ["081c00202e15193111213f1b24401a27411c22411813310b122d0e132c161d341a041e0313301222361b2d3b21223d1e152e11091f08091f0a101d0b0c1d0a0822090d2a0b26441e273f1b26421a1b3915183614172e111a3117132610182c11162d101f431f1e4216213d1518300e12320d1532130721080f27110a20091631120c2b0926441e28441b26391d243c1c132e0f0018000a1d07081906051c02183113253d1b233d1a26401d2f4828284123142d0f213019121f0d1c35181d2e0c203b1a233e1d223d1e1e381b0e2b0d122f131c2f1b091b050c2307173a192745232941212a41242640230c290a041e03213019121f0d1c35181d2e0c203b1a233e1d223d1e1e381b0e2b0d122f130a1d07081906051c02183113253d1b233d1a26401d2f4828284123142d0f2c41200013000d1e140619061c341227421f23411d223d1c253e21213b1e081c00202e15193111213f1b24401a27411c22411813310b122d0e132c161d341a041e0313301222361b2d3b21223d1e152e11091f08091f0a101d0b0c1d0a0822090d2a0b26441e273f1b26421a1b3915183614172e111a3117132610182c11162d101f431f1e4216213d1518300e12320d1532130721080f27110a20091631120c2b0926441e28441b26391d243c1c132e0f0018000a1d07081906051c02183113253d1b233d1a26401d2f4828284123142d0f213019121f0d1c35181d2e0c203b1a233e1d223d1e1e381b0e2b0d122f131c2f1b091b05", "46623138661e6291418ec46485bf5981be578dc15d5f90345c8938376119507a323e6f2076a65274a74b7abb576ea3476a99484164224261262b4f1234561a466925547b2c8cbb5f89c15e84b85673a44b689746547f2f517b31315a144a752d416d205a863766943a88bb5e7cae576696424d783050743725470b44682a38621a6080346c983f7baa4e7daa5777a95050822b5783362f53134d743151752d71a14b77b35379aa516797416999434f7f2b4b7a29274a064d7133447a2e72a85271a34c79a95371a14d73a4525d8c3b527c303a682047722b4b752d7aad4e89c35f74b54f72ab4d77a95461913d507c2f274a064d7133447a2e72a85271a34c79a95371a14d73a4525d8c3b527c302f53134d743151752d71a14b77b35379aa516797416999434f7f2b4b7a294673224a7435183d114e753c4b752b5984356b9a4c67954a638d4158813d46623138661e6291418ec46485bf5981be578dc15d5f90345c8938376119507a323e6f2076a65274a74b7abb576ea3476a99484164224261262b4f1234561a466925547b2c8cbb5f89c15e84b85673a44b689746547f2f517b31315a144a752d416d205a863766943a88bb5e7cae576696424d783050743725470b44682a38621a6080346c983f7baa4e7daa5777a95050822b5783362f53134d743151752d71a14b77b35379aa516797416999434f7f2b4b7a29274a064d7133447a2e72a85271a34c79a95371a14d73a4525d8c3b527c303a682047722b", "65864d87bf5ebef58fa1d96e93cc656da24677a85793c06d5b813827460b658f4392c46f9ed57894c96d86b66276a253739f5289b3677ba35a2c4911395c1a84b46094cb7088bf6487b35c8ab8608dc0648bbe627ba6566b934c315815658f4387ba5e84b95f98ca736c9b4b6a994b7bac518bb865709a50224908567d3e6ea24f9ed3779ad06e92c8667fb8599fd972a5de7591c7693261116e9b4a95cd6ab2f2849fdd7290c76989c15e89c15c90c8657fb557315c0d729a519cca7083b85c729956729e517fb45a84b65d86b6605a863938611b638e3f79aa4f91c3608cbe5d80b1587bab576e9d4d7aa7567ba559315c0d729a519cca7083b85c729956729e517fb45a84b65d86b6605a86393261116e9b4a95cd6ab2f2849fdd7290c76989c15e89c15c90c8657fb55789ba616a9850174016749f6787b85c81b0626f9d546f9a526e9a4f87b26065864d87bf5ebef58fa1d96e93cc656da24677a85793c06d5b813827460b658f4392c46f9ed57894c96d86b66276a253739f5289b3677ba35a2c4911395c1a84b46094cb7088bf6487b35c8ab8608dc0648bbe627ba6566b934c315815658f4387ba5e84b95f98ca736c9b4b6a994b7bac518bb865709a50224908567d3e6ea24f9ed3779ad06e92c8667fb8599fd972a5de7591c7693261116e9b4a95cd6ab2f2849fdd7290c76989c15e89c15c90c8657fb557315c0d729a519cca7083b85c729956729e517fb45a84b65d86b6605a863938611b638e3f", "526f415d88437aa35d5a843c5b863f729d5873a159386419476b2b274811547a2f57823268954063903b6895406898426c99464e79294e792933541d3f63264f76334e77315d873f6b94486b954b6a944a628e433f67214a6c302f501b42652d3e69247baa597aa6576d974d6a944c709b544d763243672a2d4e17486932507935779f58678f486b944e729e53689447467026436a2b274c164266284d772d6d974b588238638d437ba55982ad5d5d873b446d272849145573414f722e5c813c60874469924e6e9751658c4b4a6e3144672f385624516f3951783768924a6c964e5f89415f88426e97515c843e5175352849145573414f722e5c813c60874469924e6e9751658c4b4a6e3144672f274c164266284d772d6d974b588238638d437ba55982ad5d5d873b446d274d752e45692b1838114b6f3f4e742760863d698e486b904a6f984c709754526f415d88437aa35d5a843c5b863f729d5873a159386419476b2b274811547a2f57823268954063903b6895406898426c99464e79294e792933541d3f63264f76334e77315d873f6b94486b954b6a944a628e433f67214a6c302f501b42652d3e69247baa597aa6576d974d6a944c709b544d763243672a2d4e17486932507935779f58678f486b944e729e53689447467026436a2b274c164266284d772d6d974b588238638d437ba55982ad5d5d873b446d272849145573414f722e5c813c60874469924e6e9751658c4b4a6e3144672f385624516f39", "051c0016300b17310e263f1f26401d25401d234220244220142e11051d03071d11081c130b2114122b1818351f15321c082310061f0c061e0e072003061f020e270a1c351725401d2a4b202f4e252d4b25314f292a452221381b061d03051f04001f00133512133514102f10112e100d2c0a011e00001700081e090b1e0b091e0b091f081c321b182d1a172f151930160b1e0a0c1e100d1e14061b081d3118182f12263f21243f1c244018244017223e16051e00031805021905061e001b2e18263f21253c221c3319162e16112b10051f04081b05051b04031d000c2a0813310f23411d23411d23411b233e1b1e3719031805021905061e001b2e18263f21253c221c3319162e16112b10051f040d1e14061b081d3118182f12263f21243f1c244018244017223e16051e001930161c30151d2f230b1f131e32161d2e1c1b2d1d1a301b1d371a1b3617051c0016300b17310e263f1f26401d25401d234220244220142e11051d03071d11081c130b2114122b1818351f15321c082310061f0c061e0e072003061f020e270a1c351725401d2a4b202f4e252d4b25314f292a452221381b061d03051f04001f00133512133514102f10112e100d2c0a011e00001700081e090b1e0b091e0b091f081c321b182d1a172f151930160b1e0a0c1e100d1e14061b081d3118182f12263f21243f1c244018244017223e16051e00031805021905061e001b2e18263f21253c221c3319162e16112b10051f04081b05051b04"];
+const XP_EMPTY = ["030e06000c0303100905120b06130c04110a031007031100041002071204061005040e05051008000f08010e07040f07071305071307051105061204071307061005050f040913080510020511050511050b170d0915090c180e071309071309030f050a160a0b150d07120a06120807110807110806160905170905170b05150b051103040f01040e03040e03041004031007040f0905100c060f0c061103051105051107051105040e03051107051008061109030e06000c0303100905120b06130c04110a031007031100041002071204061005040e05051008000f08010e07040f07071305071307051105061204071307061005050f040913080510020511050511050b170d0915090c180e071309071309030f050a160a0b150d07120a06120807110807110806160905170905170b05150b051103040f01040e03040e03041004031007040f0905100c060f0c061103051105051107051105040e03051107051008061109030e06000c0303100905120b06130c04110a031007031100041002071204061005040e05051008000f08010e07040f07071305071307051105061204071307061005050f040913080510020511050511050b170d0915090c180e071309071309030f050a160a0b150d07120a06120807110807110806160905170905170b05150b051103040f01040e03040e03041004031007040f0905100c060f0c061103051105051107051105040e03051107051008061109030e06000c03", "2a352f2d392f2531272f3c3231413629392f25352b27342b28332d2a33302b3131333738303a310f1c123440363138312a352f2a352f29342e28332d28332d313c3636413b0f18153b44412f39382933322a36342a363229353127332f2d393536403f101a1937443d3340392d38342a39342a39342b34332b34332d3631354038161f1c2d36352e39352b363026312b2a333029343027342b27372c323b382b383122332b34413a2f383328332f28332f28332f2a352f2d392f2531272f3c3231413629392f25352b27342b28332d2a33302b3131333738303a310f1c123440363138312a352f2a352f29342e28332d28332d313c3636413b0f18153b44412f39382933322a36342a363229353127332f2d393536403f101a1937443d3340392d38342a39342a39342b34332b34332d3631354038161f1c2d36352e39352b363026312b2a333029343027342b27372c323b382b383122332b34413a2f383328332f28332f28332f2a352f2d392f2531272f3c3231413629392f25352b27342b28332d2a33302b3131333738303a310f1c123440363138312a352f2a352f29342e28332d28332d313c3636413b0f18153b44412f39382933322a36342a363229353127332f2d393536403f101a1937443d3340392d38342a39342a39342b34332b34332d3631354038161f1c2d36352e39352b363026312b2a333029343027342b27372c323b382b383122332b34413a2f383328332f28332f28332f2a352f2d392f", "1a271d1e2a261b27272b382f24312a1a271e15221916231a16231a15221916231a1c292027342b121f1625322b1e2b2416221e16221e16231c16231c16231c1e2b222c39300f1c1328352c202f2814231c14231c14231c14231c15221b1e2b242f3c3514211a25362e1b2c2413241c13241c14231c16231c1623191d2a2124302c101a1b2733291e29231b252418231b14241a1425151324121728182130292837301b2a2326352e19282115241d15251b14241a1a271d1e2a261b27272b382f24312a1a271e15221916231a16231a15221916231a1c292027342b121f1625322b1e2b2416221e16221e16231c16231c16231c1e2b222c39300f1c1328352c202f2814231c14231c14231c14231c15221b1e2b242f3c3514211a25362e1b2c2413241c13241c14231c16231c1623191d2a2124302c101a1b2733291e29231b252418231b14241a1425151324121728182130292837301b2a2326352e19282115241d15251b14241a1a271d1e2a261b27272b382f24312a1a271e15221916231a16231a15221916231a1c292027342b121f1625322b1e2b2416221e16221e16231c16231c16231c1e2b222c39300f1c1328352c202f2814231c14231c14231c14231c15221b1e2b242f3c3514211a25362e1b2c2413241c13241c14231c16231c1623191d2a2124302c101a1b2733291e29231b252418231b14241a1425151324121728182130292837301b2a2326352e19282115241d15251b14241a1a271d1e2a26", "27322a313d33222e2434413834413a2a363227333128332d28332d28332d27322c2b3630313c360f1a14343f392f3a3428332f28332f28332f28332f28332f2c373136413b0f1a1438433d333e382a352f28332d28332d28332d25322b2d3a333f4c450c191235403a2d383228332d28332d28332d29322d29332b2e3830333c37111b10333d352e38302b352c29332b28332f28332f252f2e283234343f3b333e3a26312d35403c2d383426312d26302f28323127322a313d33222e2434413834413a2a363227333128332d28332d28332d27322c2b3630313c360f1a14343f392f3a3428332f28332f28332f28332f28332f2c373136413b0f1a1438433d333e382a352f28332d28332d28332d25322b2d3a333f4c450c191235403a2d383228332d28332d28332d29322d29332b2e3830333c37111b10333d352e38302b352c29332b28332f28332f252f2e283234343f3b333e3a26312d35403c2d383426312d26302f28323127322a313d33222e2434413834413a2a363227333128332d28332d28332d27322c2b3630313c360f1a14343f392f3a3428332f28332f28332f28332f28332f2c373136413b0f1a1438433d333e382a352f28332d28332d28332d25322b2d3a333f4c450c191235403a2d383228332d28332d28332d29322d29332b2e3830333c37111b10333d352e38302b352c29332b28332f28332f252f2e283234343f3b333e3a26312d35403c2d383426312d26302f28323127322a313d33", "020b140510140b1715040f0706120605100805100c061008050e0907100b08120a071109061008061008010b00030e00050f0407110607110907100b060f0a09130b09120d08110c061008061103061005071106061103030d02061206051107051107051105091106070e06080f07081005040e030610050610070e190b061101031402040e18000915010f100712180b150c000500040f01050f04020e02020e02030f03030f03030f03081207050f06050e09020b140510140b1715040f0706120605100805100c061008050e0907100b08120a071109061008061008010b00030e00050f0407110607110907100b060f0a09130b09120d08110c061008061103061005071106061103030d02061206051107051107051105091106070e06080f07081005040e030610050610070e190b061101031402040e18000915010f100712180b150c000500040f01050f04020e02020e02030f03030f03030f03081207050f06050e09020b140510140b1715040f0706120605100805100c061008050e0907100b08120a071109061008061008010b00030e00050f0407110607110907100b060f0a09130b09120d08110c061008061103061005071106061103030d02061206051107051107051105091106070e06080f07081005040e030610050610070e190b061101031402040e18000915010f100712180b150c000500040f01050f04020e02020e02030f03030f03030f03081207050f06050e09020b14051014"];
+function drawXpBar(c, pct){
+  const px=(x,y,color)=>{ c.fillStyle=color; c.fillRect(x,y,1,1); };
+  const filled=Math.round(182*pct/100);
+  c.clearRect(0,0,182,13);
+  for(let y=0;y<5;y++) for(let x=0;x<182;x++)
+    px(x, 8+y, '#'+(x<filled?XP_FULL:XP_EMPTY)[y].substr(x*6,6));
+  const t=String(pct), start=Math.floor((182-(t.length*6-1))/2);
+  for(const [dx,dy,color] of [[1,0,'#000'],[-1,0,'#000'],[0,1,'#000'],[0,-1,'#000'],[0,0,'#80ff20']])
+    [...t].forEach((ch,i)=>XP_DIGITS[ch].forEach((line,y)=>[...line].forEach((bit,x)=>{ if(bit==='1') px(start+i*6+x+dx, 1+y+dy, color); })));
+}
+// للروابط الخارجية ما في نسبة حقيقية، فالبار بيتعبّى خلال ثانية وبعدين بيفتح الرابط
+function playXpBar(step = 30){
+  return new Promise(done=>{
+    let p=0;
+    const t=setInterval(()=>{ p=Math.min(100,p+1); showProgress(p/100,'جاري التحميل'); if(p>=100){ clearInterval(t); setTimeout(done,250); } }, step);
+  });
+}
 function showProgress(p, label){
   let el = document.getElementById('mcProgress');
   if(p===null){ if(el) el.remove(); return; }
-  if(!el){ el = document.createElement('div'); el.id = 'mcProgress'; el.innerHTML = '<span></span><progress max="100"></progress>'; document.body.appendChild(el); }
+  if(!el){ el = document.createElement('div'); el.id = 'mcProgress'; el.innerHTML = '<span></span><canvas width="182" height="13"></canvas>'; document.body.appendChild(el); }
   const pct = Math.min(100, Math.round(p*100));
-  el.firstChild.textContent = ss(label) + (pct ? ' ' + pct + '%' : '...');
-  if(pct) el.lastChild.value = pct; else el.lastChild.removeAttribute('value');
+  el.firstChild.textContent = (label==='جاري التحميل' && currentMod) ? ss('📦 جاري تحميل ')+currentMod.name+ss(' ...') : ss(label);
+  document.getElementById('toast').style.display='none';
+  drawXpBar(el.lastChild.getContext('2d'), pct);
 }
 async function uploadWithProgress(bucket, path, file, onSent){
   const { data: { session } } = await sb.auth.getSession();
@@ -4397,7 +4389,6 @@ async function init(){
   const { data: { session } } = await sb.auth.getSession();
   if(session){ await loadCurrentUserProfile(session.user); }
   refreshAuthNav();
-  loadMyRequestsBadge();
 
   await refreshMods();
   renderGrids();
@@ -4406,16 +4397,11 @@ async function init(){
 
   const sharedModId = new URLSearchParams(location.search).get('mod');
   if(sharedModId){ openMod(Number(sharedModId)); }
-  if(new URLSearchParams(location.search).has('requests')){
-    history.pushState({}, '', location.pathname);
-    if(currentUser) openMyRequests();
   }
-}
 sb.auth.onAuthStateChange((event, session)=>{
   setTimeout(async ()=>{
     if(session){ await loadCurrentUserProfile(session.user); } else { currentUser = null; }
     refreshAuthNav();
-    loadMyRequestsBadge();
   }, 0);
 });
 init();
