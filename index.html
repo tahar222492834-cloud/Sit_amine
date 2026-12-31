@@ -893,6 +893,9 @@ button,.mod-card,.mode-tab,.cat-chip{touch-action:manipulation;-webkit-tap-highl
 @keyframes brk-out{to{opacity:0;transform:translateY(20px) scale(.95)}}
 @keyframes brk-check{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.brk-overlay,.brk-paper,.brk-check,.brk-overlay.closing .brk-paper{animation:none!important}}
+.mc-dlg .why-box{flex:0 0 100%;box-sizing:border-box;width:100%;resize:none;padding:10px;background:#000;color:#fff;border:3px solid;border-color:#373737 #fff #fff #373737;border-radius:0;font:600 16px/1.6 var(--font);outline:0}
+.mc-dlg .why-box:focus{border-color:#ffd83d}
+.mc-dlg>div>button.mc-btn:disabled{filter:grayscale(1) brightness(.8)}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&display=swap" rel="stylesheet">
 </head>
@@ -1603,6 +1606,7 @@ function detectDefaultLang(){
 }
 let currentLang = localStorage.getItem('mobymc_lang') || detectDefaultLang();
 const STATIC_I18N = {
+  'ليش المود ما اشتغل؟':'Why did the mod not work?','مثلاً: ما يظهر باللعبة، أو نسختي كذا...':'e.g. it does not show in game, or my version is...','إرسال':'Send',
   'وصلنا بلاغك':'Report received','تعال سيرفر ديسكورد حتى نساعدك تشغّل المود.':'Join our Discord and we will help you get the mod working.','افتح ديسكورد':'Open Discord','لاحقاً':'Later',
   '⚠️ المود ما اشتغل':'⚠️ Mod not working','اطلب مود من سيرفر ديسكورد':'Request a mod on our Discord','⚠️ اسم المستخدم ما يقبل الرموز':'⚠️ Username cannot contain','⚠️ تعذّر الإرسال، جرّب لاحقاً':'⚠️ Could not send, try later','وصلنا بلاغك ✅ تعال سيرفر ديسكورد حتى نساعدك. تفتحه هلأ؟':'Report received ✅ Join our Discord so we can help. Open it now?',
   'محدّث':'Updated','صوت الأزرار: شغّال':'Button sound: on','صوت الأزرار: مطفي':'Button sound: off',
@@ -3009,9 +3013,28 @@ document.addEventListener('DOMContentLoaded',()=>{
   });
 
 });
+function askBrokenReason(){
+  const answer = mcConfirm('');
+  const dlg = [...document.querySelectorAll('.mc-dlg')].pop();
+  const p = dlg.querySelector('p');
+  p.textContent = ss('ليش المود ما اشتغل؟');
+  const box = document.createElement('textarea');
+  box.className = 'why-box'; box.rows = 4; box.maxLength = 500;
+  box.placeholder = ss('مثلاً: ما يظهر باللعبة، أو نسختي كذا...');
+  p.after(box);
+  const send = dlg.querySelector('button.mc-btn.primary');
+  dlg.querySelector('button.mc-btn:not(.primary)').textContent = ss('إلغاء');
+  send.textContent = ss('إرسال'); send.disabled = true;
+  box.oninput = ()=>{ send.disabled = box.value.trim().length < 3; };
+  setTimeout(()=>box.focus(), 50);
+  return answer.then(ok => ok ? box.value.trim() : null);
+}
 async function reportBroken(){
   if(!currentMod) return;
-  const { data, error } = await sb.rpc('report_broken_mod', { p_mod_id: currentMod.id });
+  const id = currentMod.id;
+  const reason = await askBrokenReason();
+  if(reason === null) return;
+  const { data, error } = await sb.rpc('report_broken_mod', { p_mod_id: id, p_reason: reason });
   if(error || !data){ showToast(ss('⚠️ تعذّر الإرسال، جرّب لاحقاً')); return; }
   showReportDone();
 }
@@ -3284,15 +3307,29 @@ function isDirectFileUrl(url){
 }
 // تحميل المود المدفوع: التذكرة تُستعمل مرة وحدة، والـ Worker يمرر الملف بدون ما يظهر الرابط الأصلي
 function startWorkerDownload(token){
+  const url = DOWNLOAD_WORKER_URL + '/?t=' + encodeURIComponent(token);
+  if(inInstalledApp()){ openOutside(url); return; }
   const f = document.createElement('iframe');
   f.style.display = 'none';
-  f.src = DOWNLOAD_WORKER_URL + '/?t=' + encodeURIComponent(token);
+  f.src = url;
   document.body.appendChild(f);
   setTimeout(()=>f.remove(), 120000);
 }
+function inInstalledApp(){ return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }
+function openOutside(url){
+  const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+}
 async function deliverFile(url, fileName){
+  // بتطبيق الويب: الملفات المرفوعة بتنفتح بالمتصفح حتى ينزّلها
+  if(!isExternalUrl(url) && inInstalledApp()){
+    openOutside(url + (url.includes('?') ? '&' : '?') + 'download=' + encodeURIComponent(fileName));
+    await playXpBar(55);
+    return true;
+  }
   if(isExternalUrl(url)){
     if(!isSafeUrl(url)){ showToast(ss('⚠️ رابط التحميل غير صالح')); return false; }
+    if(isDirectFileUrl(url) && inInstalledApp()){ openOutside(url); return true; }
     if(isDirectFileUrl(url)){
       // رابط ملف مباشر: يبدأ التحميل مباشرة بدون ما يترك المستخدم الموقع
       const f = document.createElement('iframe');
@@ -3384,12 +3421,13 @@ async function runDownload(){
 
   if(m.isPaid){
     if(!token){ showToast(ss('⚠️ تعذّر بدء التحميل، حاول مرة ثانية')); return; }
-    await playXpBar();
     startWorkerDownload(token);
+    await playXpBar(55);
   } else {
     if(!url){ showToast(ss('📦 لا يوجد ملف حزمة مرفوع لهذا المود بعد')); return; }
-    if(!url.startsWith(SUPABASE_URL)) await playXpBar(42);
-    const ok = await deliverFile(url, fileName);
+    const delivering = deliverFile(url, fileName);
+    if(!url.startsWith(SUPABASE_URL) && isSafeUrl(url)) await playXpBar(55);
+    const ok = await delivering;
     if(!ok) return;
   }
   const { data: counted, error } = await sb.rpc('increment_mod_downloads', { mod_id: m.id });
@@ -4333,10 +4371,17 @@ function drawXpBar(c, pct){
     [...t].forEach((ch,i)=>XP_DIGITS[ch].forEach((line,y)=>[...line].forEach((bit,x)=>{ if(bit==='1') px(start+i*6+x+dx, 1+y+dy, color); })));
 }
 // للروابط الخارجية ما في نسبة حقيقية، فالبار بيتعبّى خلال ثانية وبعدين بيفتح الرابط
-function playXpBar(step = 30){
+function playXpBar(){
   return new Promise(done=>{
-    let p=0;
-    const t=setInterval(()=>{ p=Math.min(100,p+1); showProgress(p/100,'جاري التحميل'); if(p>=100){ clearInterval(t); setTimeout(done,250); } }, step);
+    let shown=0, last=Date.now();
+    showProgress(0,'جاري التحميل');
+    const t=setInterval(()=>{
+      const now=Date.now();
+      if(document.visibilityState==='visible') shown+=Math.min(now-last,100);
+      last=now;
+      showProgress(Math.min(1,shown/8000),'جاري التحميل');
+      if(shown>=8000){ clearInterval(t); setTimeout(done,250); }
+    },60);
   });
 }
 function showProgress(p, label){
