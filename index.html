@@ -759,6 +759,39 @@ html[dir="ltr"] .pager-arrow svg{transform:scaleX(-1);}
 .adm-shots>*{height:170px;border-radius:8px;flex-shrink:0;max-width:90%;}
 .adm-desc{white-space:pre-wrap;overflow-wrap:anywhere;}
 
+/* ---- admin v3: الشكل ---- */
+#page-admin{--bev:inset 2px 2px 0 rgba(255,255,255,.14),inset -2px -3px 0 rgba(0,0,0,.35);}
+#page-admin>.section-title{background:linear-gradient(180deg,var(--green-light),var(--green));color:#fff;border:3px solid #000;border-radius:12px;padding:18px 16px;box-shadow:var(--bev),0 6px 16px rgba(0,0,0,.35);text-shadow:2px 2px 0 rgba(0,0,0,.45);}
+.adm-tabs{border-radius:12px;box-shadow:var(--bev),0 6px 14px rgba(0,0,0,.35);}
+.adm-tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;font-size:12.5px;transition:background .15s,color .15s;}
+.adm-tabs svg{width:20px;height:20px;}
+.adm-tabs button.on{box-shadow:var(--bev);text-shadow:1px 1px 0 rgba(0,0,0,.4);}
+.adm-tabs b{position:absolute;top:3px;inset-inline-end:6px;border:2px solid #000;}
+.adm-h{display:flex;align-items:center;gap:8px;color:var(--white);font-size:15.5px;}
+.adm-h::before{content:"";width:10px;height:10px;background:var(--gold);border:2px solid #000;}
+.adm-card,.adm-sheet>div,#page-admin .admin-stat{box-shadow:var(--bev),0 4px 10px rgba(0,0,0,.25);}
+.adm-card{border-radius:12px;padding:12px;}
+#adminPendingModsList .adm-card{border-inline-start:6px solid var(--gold);}
+#adminReportsTable .adm-card{border-inline-start:6px solid #e05252;}
+#adminPendingAccountsTable .adm-card{border-inline-start:6px solid var(--green-light);}
+.adm-top b{font-size:15.5px;}
+.adm-img{width:76px;height:76px;border:2px solid #000;border-radius:10px;}
+.adm-btns .mc-btn{border-radius:8px;box-shadow:var(--bev);font-weight:700;}
+.adm-search{border-radius:10px;box-shadow:inset 0 3px 6px rgba(0,0,0,.35);}
+.adm-search:focus{outline:2px solid var(--green-light);}
+.adm-empty{border:2px dashed rgba(255,255,255,.18);border-radius:12px;padding:32px 16px;}
+#page-admin .admin-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+#page-admin .admin-stat{background:var(--panel);border:2px solid #000;border-radius:12px;padding:16px 8px;text-align:center;}
+#page-admin .admin-stat:first-child{grid-column:1/-1;}
+#page-admin .admin-stat .n{font-size:28px;font-weight:800;color:var(--gold);text-shadow:2px 2px 0 rgba(0,0,0,.45);}
+.adm-sheet>div{animation:admUp .22s ease-out;}
+@keyframes admUp{from{transform:translateY(40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.adm-sheet>div{animation:none}}
+
+#adminUsersList .adm-btns .mc-btn{flex:1;padding:10px 4px;font-size:13px;}
+#adminUsersList .adm-btns .adm-gold{background:var(--gold);color:#1c1c1e;}
+.adm-coins{color:var(--gold);font-weight:800;font-size:14px;}
+
 /* ================= PAGES ================= */
 .page{display:none;}
 .page.active{display:block;animation:fadein .18s ease;}
@@ -877,6 +910,7 @@ body.kb-open #fmtList .grp{padding:3px 0}
 #galleryPrev{right:10px;left:auto}#galleryNext{left:10px;right:auto}
 .gallery-nav{padding:0}.gallery-nav svg,.gallery-nav i{width:18px!important;height:18px!important}
 button,.mod-card,.mode-tab,.cat-chip{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mod-card{content-visibility:auto;contain-intrinsic-size:auto 300px}
 .mod-card{transition:transform .12s ease}.mod-card:active{transform:scale(.985)}
 .page.active{animation-duration:.18s}
 /* نافذة "وصلنا بلاغك" (تصميم صاحب الموقع) */
@@ -1370,7 +1404,7 @@ button,.mod-card,.mode-tab,.cat-chip{touch-action:manipulation;-webkit-tap-highl
   <!-- ============ ADMIN ============ -->
   <section id="page-admin" class="page">
     <div class="section-title"><i data-lucide="shield" class="icon-md"></i> لوحة الإدارة</div>
-    <div class="adm-tabs"><button type="button" data-tab="review" onclick="admTab('review')">المراجعة<b id=admBadge></b></button><button type="button" data-tab="mods" onclick="admTab('mods')">المودات</button><button type="button" data-tab="users" onclick="admTab('users')">الحسابات</button><button type="button" data-tab="stats" onclick="admTab('stats')">الإحصائيات</button></div>
+    <div class="adm-tabs"><button type="button" data-tab="review" onclick="admTab('review')"><i data-lucide="eye"></i>المراجعة<b id=admBadge></b></button><button type="button" data-tab="mods" onclick="admTab('mods')"><i data-lucide="package"></i>المودات</button><button type="button" data-tab="users" onclick="admTab('users')"><i data-lucide="user"></i>الحسابات</button><button type="button" data-tab="stats" onclick="admTab('stats')"><i data-lucide="star"></i>الإحصائيات</button></div>
     <div class="adm-pane on" data-pane="review">
       <div id="admEmpty" class="adm-empty">ما في شي ناطر مراجعتك 🎉</div>
       <div><h3 class="adm-h">مودات بانتظار المراجعة</h3><div id="adminPendingModsList"></div></div>
@@ -3347,15 +3381,22 @@ async function deliverFile(url, fileName){
   }
   try{
     // نجيب الملف كـ blob أول عشان اسم التحميل يتفرض صح حتى لو الرابط من نطاق مختلف (Supabase)
-    const resp = await fetch(url);
+    const ctrl = new AbortController();
+    let stall; const alive = ()=>{ clearTimeout(stall); stall = setTimeout(()=>ctrl.abort(), 20000); };
+    alive();
+    const resp = await fetch(url, { signal: ctrl.signal });
     if(!resp.ok) throw new Error('fetch failed');
     const total = Number(resp.headers.get('content-length')) || 0;
-    const reader = resp.body.getReader(); const chunks = []; let got = 0;
+    const reader = resp.body.getReader(); const chunks = []; let got = 0, shown = -1;
+    showProgress(0, 'جاري التحميل');
     for(;;){
       const {done, value} = await reader.read(); if(done) break;
+      alive();
       chunks.push(value); got += value.length;
-      showProgress(total ? got/total : 0, 'جاري التحميل');
+      const pct = total ? Math.floor(Math.min(1, got/total)*100) : 0;
+      if(pct!==shown){ shown = pct; showProgress(pct/100, 'جاري التحميل'); }
     }
+    clearTimeout(stall);
     // بدون نوع محدد، كروم على أندرويد بيزيد .txt لآخر الاسم
     const blob = new Blob(chunks, { type: 'application/octet-stream' });
     const blobUrl = URL.createObjectURL(blob);
@@ -3431,6 +3472,8 @@ async function runDownload(){
     const ok = await delivering;
     if(!ok) return;
   }
+  showProgress(null);
+  showToast(ss('✅ بدأ حفظ الملف'));
   const { data: counted, error } = await sb.rpc('increment_mod_downloads', { mod_id: m.id });
   if(!error && counted){
     m.downloads = (m.downloads||0)+1;
@@ -4161,20 +4204,16 @@ function admMods(){
 }
 function admUsers(){
   const items = ADM.users.filter(u=>String(u.username||'').toLowerCase().includes(ADM.q.users));
-  admList('adminUsersList','users',items, u=>`<div class="adm-card"><div class="adm-top" onclick="admUser('${u.id}')">
-    <div class="adm-img">${u.avatar_url ? `<img src="${safeSrc(u.avatar_url)}">` : '<i data-lucide="user"></i>'}</div>
-    <div><b>${escapeHtml(u.username)}</b>${verifiedBadge(u.verified)}<div class="adm-sub">${escapeHtml(u.role)} · ${MODS.filter(m=>m.authorId===u.id).length} ${ss('مودات')} · ${ADM.wallets[u.id]||0} ${ss(COIN_NAME)}</div></div>
-    <b>⋯</b></div></div>`, ss('لا يوجد حسابات'));
-}
-function admUser(id){
-  const u = ADM.users.find(x=>x.id===id); if(!u) return;
-  const self = currentUser && currentUser.id===id;
-  const btn = (cls,act,label)=>`<div class="adm-btns"><button class="mc-btn ${cls}" data-uname="${escapeHtml(u.username)}" onclick="admClose();${act}">${label}</button></div>`;
-  admSheet(`<h3>${escapeHtml(u.username)}</h3>`
-    + btn('', `viewUserProfile('${id}')`, ss('عرض الملف الشخصي'))
-    + btn('', `adminGrantCoins('${id}',this.dataset.uname)`, ss('إضافة رصيد'))
-    + (self ? '' : btn('primary', `setUserVerified('${id}',${!u.verified})`, u.verified ? ss('إلغاء التوثيق') : ss('توثيق'))
-      + btn('danger', `deleteUserAccount('${id}',this.dataset.uname)`, ss('حذف الحساب وكل مودّاته'))));
+  admList('adminUsersList','users',items, u=>{
+    const self = currentUser && currentUser.id===u.id;
+    const btn = (cls,act,label)=>`<button class="mc-btn ${cls}" data-uname="${escapeHtml(u.username)}" onclick="${act}">${label}</button>`;
+    return `<div class="adm-card"><div class="adm-top" onclick="viewUserProfile('${u.id}')">
+      <div class="adm-img">${u.avatar_url ? `<img src="${safeSrc(u.avatar_url)}">` : '<i data-lucide="user"></i>'}</div>
+      <div><b>${escapeHtml(u.username)}</b>${verifiedBadge(u.verified)}<div class="adm-sub">${escapeHtml(u.role)} · ${MODS.filter(m=>m.authorId===u.id).length} ${ss('مودات')}</div><div class="adm-coins">${ADM.wallets[u.id]||0} ${ss(COIN_NAME)}</div></div></div>
+      <div class="adm-btns">${btn('adm-gold', `adminGrantCoins('${u.id}',this.dataset.uname)`, '+ '+ss('عملات'))}${self ? '' :
+        btn('', `setUserVerified('${u.id}',${!u.verified})`, u.verified ? ss('إلغاء التوثيق') : ss('توثيق'))
+        + btn('danger', `deleteUserAccount('${u.id}',this.dataset.uname)`, ss('حذف'))}</div></div>`;
+  }, ss('لا يوجد حسابات'));
 }
 function renderAdmin(){
   renderWeeklyTop();
@@ -4359,9 +4398,8 @@ function showProgress(p, label){
   const pct = Math.min(100, Math.round(p*100));
   el.firstChild.textContent = (label==='جاري التحميل' && currentMod) ? ss('📦 جاري تحميل ')+currentMod.name+ss(' ...') : ss(label);
   document.getElementById('toast').style.display='none';
-  const words = label==='جاري التحميل';
-  el.lastChild.style.display = words ? 'none' : 'block';
-  if(!words) drawXpBar(el.lastChild.getContext('2d'), pct);
+  el.lastChild.style.display = 'block';
+  drawXpBar(el.lastChild.getContext('2d'), pct);
 }
 async function uploadWithProgress(bucket, path, file, onSent){
   const { data: { session } } = await sb.auth.getSession();
