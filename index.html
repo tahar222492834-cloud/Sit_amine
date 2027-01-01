@@ -746,9 +746,18 @@ footer .fnote{font-weight:800;font-size:15.5px;color:var(--green-light);margin-b
 ::-webkit-scrollbar-track{background:var(--panel-2);}
 ::-webkit-scrollbar-thumb{background:var(--divider);border-radius:6px;}
 .mc-sel{display:block;margin:0 0 14px;padding:10px;font:inherit;background:var(--panel);color:inherit;border:3px solid #000;}
-.mc-dlg{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px;}
-.mc-dlg>div{background:var(--panel);border:4px solid #000;padding:20px;max-width:360px;width:100%;text-align:center;}
-.mc-dlg input{width:100%;box-sizing:border-box;margin-bottom:16px;padding:10px;font:inherit;}
+/* كل نوافذ الموقع بتصميم صاحب الموقع */
+.mc-dlg{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center;padding:10vh 16px 16px;background:rgba(0,0,0,.7);overflow-y:auto;z-index:9999!important;animation:brk-fade .22s ease-out both}
+.mc-dlg>div.brk-paper{display:flex;flex-direction:column;background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;max-height:none;margin:0;width:100%;max-width:380px;font-family:'Baloo Bhaijaan 2',system-ui,sans-serif}
+.mc-dlg>div.brk-paper::before,.mc-dlg>div.brk-paper::after{content:none}
+.mc-dlg>div.brk-paper>p{margin:0 0 6px;font:800 19px/1.7 'Baloo Bhaijaan 2',system-ui,sans-serif;color:#4a3b22}
+.mc-dlg>div.brk-paper>input,.mc-dlg>div.brk-paper>textarea{box-sizing:border-box;width:100%;margin:10px 0 0;padding:10px 12px;background:#eddcb4;color:#3d2a14;border:4px solid #6e5a39;border-radius:0;box-shadow:inset 0 4px 0 #cbb388;font:500 16px/1.6 'Baloo Bhaijaan 2',system-ui,sans-serif;resize:none;outline:0}
+.mc-dlg>div.brk-paper>input:focus,.mc-dlg>div.brk-paper>textarea:focus{border-color:#3d2a14}
+.mc-dlg>div.brk-paper>button.brk-btn{flex:0 0 auto;width:100%;height:56px;min-height:56px;margin:12px 0 0;padding:0 12px 4px;border:0;border-radius:0;background:none;box-shadow:none;font:800 20px 'Baloo Bhaijaan 2',system-ui,sans-serif;color:var(--text);text-shadow:0 2px 0 rgba(0,0,0,.45);transform:none}
+.mc-dlg>div.brk-paper>button.brk-btn.brk-later{text-shadow:0 2px 0 rgba(255,255,255,.35)}
+.mc-dlg>div.brk-paper>button.brk-btn:active{transform:translateY(3px)}
+.mc-dlg>div.brk-paper>button.brk-btn:disabled{filter:grayscale(.6) opacity(.55)}
+.mc-dlg>div.brk-paper>.brk-line{flex:0 0 auto}
 #mcProgress{position:fixed;left:12px;right:12px;bottom:90px;z-index:9998;background:var(--panel);border:3px solid #000;padding:10px;text-align:center;font-weight:700;}
 #mcProgress progress{display:block;width:100%;height:14px;accent-color:var(--green);}
 .skel{height:240px;background:var(--panel);border:2px solid #000;animation:skel 1s ease-in-out infinite alternate;}
@@ -758,9 +767,6 @@ footer .fnote{font-weight:800;font-size:15.5px;color:var(--green-light);margin-b
 #toTop{position:fixed;inset-inline-end:14px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:40;display:none;width:44px;height:44px;cursor:pointer;font-size:20px}
 .sort-bar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 10px;font-size:14px;font-weight:700}
 .sort-bar .mc-sel{margin:0;padding:6px 10px;font-size:14px}
-.mc-dlg>div{background:#c6c6c6;color:#222;box-shadow:inset 4px 4px 0 #fff,inset -4px -4px 0 #555;font-weight:700}
-.mc-dlg input{background:#000;color:#fff;border:3px solid #a0a0a0}
-.mc-dlg button{width:auto;min-width:110px;margin:4px}
 .search-filters-panel{max-height:65vh;overflow-y:auto}
 .search-filters-panel select.as-chips{display:none}
 .opt-row{display:flex;flex-wrap:wrap;gap:2px;background:#000;border:2px solid #000;margin:2px 0 10px}
@@ -827,18 +833,6 @@ body.kb-open #fmtList .grp{padding:3px 0}
 #fmtColors button{border:0;border-radius:8px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.28),0 0 0 2px #111;transition:transform .1s}
 #fmtColors button:active{transform:scale(1.18)}
 #fmtFab{border-radius:16px;background:linear-gradient(180deg,#66b545,#3f7f27)}
-/* نوافذ بستايل ماين كرافت */
-.mc-dlg{align-items:flex-start;padding:12vh 16px 16px;background:rgba(0,0,0,.72);overflow-y:auto}
-.mc-dlg>div{display:flex;flex-wrap:wrap;gap:10px;background:#c6c6c6;color:#262626;border:3px solid #000;border-radius:0;padding:30px 14px 16px;position:relative;box-shadow:inset 3px 3px 0 #fff,inset -3px -3px 0 #555,0 14px 34px rgba(0,0,0,.6);animation:dlgIn .14s steps(4)}
-.mc-dlg>div::before{content:'';position:absolute;left:0;right:0;top:0;height:16px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2732%27%20height%3D%2716%27%20viewBox%3D%270%200%2016%208%27%20shape-rendering%3D%27crispEdges%27%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%278%27%20fill%3D%27%238b5a2b%27/%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%273%27%20fill%3D%27%235fae3b%27/%3E%3Crect%20x%3D%271%27%20y%3D%273%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%235fae3b%27/%3E%3Crect%20x%3D%272%27%20y%3D%273%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%235fae3b%27/%3E%3Crect%20x%3D%275%27%20y%3D%273%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%235fae3b%27/%3E%3Crect%20x%3D%279%27%20y%3D%273%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%235fae3b%27/%3E%3Crect%20x%3D%2710%27%20y%3D%273%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%235fae3b%27/%3E%3Crect%20x%3D%2713%27%20y%3D%273%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%235fae3b%27/%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%236e451f%27/%3E%3Crect%20x%3D%277%27%20y%3D%274%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%23a9713a%27/%3E%3Crect%20x%3D%2712%27%20y%3D%276%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%236e451f%27/%3E%3Crect%20x%3D%2714%27%20y%3D%274%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%23a9713a%27/%3E%3Crect%20x%3D%278%27%20y%3D%276%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%236e451f%27/%3E%3Crect%20x%3D%271%27%20y%3D%276%27%20width%3D%271%27%20height%3D%271%27%20fill%3D%27%23a9713a%27/%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2716%27%20height%3D%271%27%20fill%3D%27%237ccf52%27/%3E%3C/svg%3E") repeat-x;border-bottom:2px solid #000}
-.mc-dlg>div>p,.mc-dlg>div>input{flex:0 0 100%;margin:0 0 4px}
-.mc-dlg p{font:700 15px/1.8 var(--font)}
-.mc-dlg input{height:46px;padding:0 10px;background:#000;color:#fff;border:3px solid;border-color:#373737 #fff #fff #373737;border-radius:0;font:600 16px var(--font);outline:0}
-.mc-dlg input:focus{border-color:#ffd83d}
-.mc-dlg>div>button.mc-btn{flex:1 1 0;width:auto;min-width:0;min-height:46px;margin:0;border:2px solid #000;border-radius:0;background:#8b8b8b;color:#fff;box-shadow:inset 2px 2px 0 #c6c6c6,inset -2px -4px 0 #555;font:700 15px var(--font)}
-.mc-dlg>div>button.mc-btn.primary{background:#4c9a2a;box-shadow:inset 2px 2px 0 #7fcf58,inset -2px -4px 0 #2c5e17;}
-.mc-dlg>div>button.mc-btn:active{transform:translateY(2px)}
-@keyframes dlgIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
 #mcProgress{position:fixed;top:auto;bottom:22px;left:0;right:0;margin:0 auto;transform:none;z-index:999;width:min(92vw,360px);box-sizing:border-box;background:var(--green);color:#fff;padding:12px 18px 14px;border:2px solid #000;border-radius:var(--radius);box-shadow:0 4px 0 var(--green-line);font-weight:700;font-size:15.5px;text-align:center}
 #mcProgress canvas{display:block;width:100%;margin-top:6px;image-rendering:pixelated}
 /* ظهور ناعم للكروت */
@@ -893,9 +887,6 @@ button,.mod-card,.mode-tab,.cat-chip{touch-action:manipulation;-webkit-tap-highl
 @keyframes brk-out{to{opacity:0;transform:translateY(20px) scale(.95)}}
 @keyframes brk-check{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.brk-overlay,.brk-paper,.brk-check,.brk-overlay.closing .brk-paper{animation:none!important}}
-.mc-dlg .why-box{flex:0 0 100%;box-sizing:border-box;width:100%;resize:none;padding:10px;background:#000;color:#fff;border:3px solid;border-color:#373737 #fff #fff #373737;border-radius:0;font:600 16px/1.6 var(--font);outline:0}
-.mc-dlg .why-box:focus{border-color:#ffd83d}
-.mc-dlg>div>button.mc-btn:disabled{filter:grayscale(1) brightness(.8)}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&display=swap" rel="stylesheet">
 </head>
@@ -3053,8 +3044,8 @@ const BROKEN_HTML = `<div class="brk-overlay" id="brokenModal">
     <button type="button" class="brk-btn brk-later" data-close>لاحقاً</button>
   </div>
 </div>`;
-function drawBrokenPaper(){
-  const box = document.querySelector('#brokenModal .brk-paper');
+function drawBrokenPaper(box){
+  box = (box && box.nodeType) ? box : document.querySelector('#brokenModal .brk-paper');
   if(!box) return;
   const c = box.querySelector('canvas');
   const P = 6; // حجم البكسل
@@ -3130,6 +3121,18 @@ addEventListener('resize', ()=>drawBrokenPaper());
   }, true);
   document.addEventListener('DOMContentLoaded',()=> new MutationObserver(sync).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']}));
 })();
+// أي نافذة بالموقع تاخد نفس ورقة وأزرار التصميم
+function paperDialog(dlg){
+  const box=dlg.firstElementChild;
+  if(!box || box.classList.contains('brk-paper')) return;
+  box.classList.add('brk-paper');
+  const canvas=document.createElement('canvas'); canvas.setAttribute('aria-hidden','true'); box.prepend(canvas);
+  box.querySelectorAll('button').forEach(b=>{ b.classList.add('brk-btn'); if(!b.classList.contains('primary')) b.classList.add('brk-later'); });
+  const text=box.querySelector('p'); if(text){ const line=document.createElement('div'); line.className='brk-line'; text.after(line); }
+  drawBrokenPaper(box); document.fonts.ready.then(()=>drawBrokenPaper(box));
+}
+document.addEventListener('DOMContentLoaded',()=> new MutationObserver(()=>document.querySelectorAll('.mc-dlg').forEach(paperDialog)).observe(document.body,{childList:true,subtree:true}));
+addEventListener('resize', ()=>document.querySelectorAll('.mc-dlg>.brk-paper').forEach(drawBrokenPaper));
 async function doSearch(){
   currentSearchQuery = document.getElementById('searchInput').value.trim().toLowerCase();
   pageLatest = 1;
