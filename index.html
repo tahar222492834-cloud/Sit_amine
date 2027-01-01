@@ -732,6 +732,33 @@ table.admin-table td:last-child,table.admin-table th:last-child{border-radius:va
 html[dir="ltr"] .pager-arrow svg{transform:scaleX(-1);}
 .pager-arrow svg{width:15px;height:15px;}
 
+/* ---- admin v2 ---- */
+#page-admin{max-width:760px;margin-inline:auto;}
+.adm-tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--panel-2);border:2px solid #000;border-radius:var(--radius);padding:6px;margin-bottom:14px;}
+.adm-tabs button{font:inherit;font-size:13.5px;font-weight:700;padding:10px 2px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer;}
+.adm-tabs button.on{background:var(--green);color:#fff;}
+.adm-tabs b{background:var(--gold);color:#000;border-radius:9px;padding:0 6px;margin-inline-start:4px;font-size:12px;}
+.adm-tabs b:empty,.adm-pane{display:none;}
+.adm-pane.on{display:block;}
+.adm-h{font-size:15px;color:var(--green-light);margin:18px 0 8px;}
+.adm-search{width:100%;box-sizing:border-box;font:inherit;padding:11px 12px;margin-bottom:10px;background:var(--panel);color:var(--white);border:2px solid #000;border-radius:var(--radius);}
+.adm-card{background:var(--panel);border:2px solid #000;border-radius:var(--radius);padding:10px;margin-bottom:10px;}
+.adm-top{display:flex;gap:12px;align-items:center;cursor:pointer;}
+.adm-top>div:last-child{flex:1;min-width:0;overflow-wrap:anywhere;}
+.adm-img{width:64px;height:64px;flex-shrink:0;border-radius:8px;overflow:hidden;background:var(--panel-3);display:flex;align-items:center;justify-content:center;}
+.adm-img img,.adm-img video{width:100%;height:100%;object-fit:cover;}
+.adm-sub{color:var(--muted);font-size:13px;}
+.adm-btns{display:flex;gap:8px;margin-top:10px;}
+.adm-btns .mc-btn{flex:1;justify-content:center;padding:11px;}
+.adm-btns .primary{flex:2;}
+.adm-empty{text-align:center;color:var(--muted);padding:18px;}
+.adm-more{width:100%;justify-content:center;}
+.adm-sheet{position:fixed;inset:0;z-index:900;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;}
+.adm-sheet>div{width:100%;max-width:640px;max-height:85vh;overflow-y:auto;box-sizing:border-box;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));background:var(--panel-2);border:2px solid #000;border-radius:14px 14px 0 0;}
+.adm-shots{display:flex;gap:8px;overflow-x:auto;margin:10px 0;}
+.adm-shots>*{height:170px;border-radius:8px;flex-shrink:0;max-width:90%;}
+.adm-desc{white-space:pre-wrap;overflow-wrap:anywhere;}
+
 /* ================= PAGES ================= */
 .page{display:none;}
 .page.active{display:block;animation:fadein .18s ease;}
@@ -1343,47 +1370,20 @@ button,.mod-card,.mode-tab,.cat-chip{touch-action:manipulation;-webkit-tap-highl
   <!-- ============ ADMIN ============ -->
   <section id="page-admin" class="page">
     <div class="section-title"><i data-lucide="shield" class="icon-md"></i> لوحة الإدارة</div>
-    <p style="color:var(--muted);font-size:13px;margin-top:-10px;">
-      محمية فعليًا: الدخول لهذه الصفحة وأي إجراء إداري يُتحقق منه بقاعدة البيانات نفسها (role = admin) — مو بس بالواجهة.
-    </p>
-    <div class="admin-stats">
-      <div class="admin-stat"><div class="n" id="adminStatTotal">0</div><div class="l">إجمالي المودات المنشورة</div></div>
-      <div class="admin-stat"><div class="n" id="adminStatPending">0</div><div class="l">بانتظار الموافقة</div></div>
-      <div class="admin-stat"><div class="n" id="adminStatUsers">0</div><div class="l">الحسابات المسجّلة</div></div>
-      <div class="admin-stat"><div class="n" id="adminStatDownloads">0</div><div class="l">إجمالي التحميلات</div></div>
-      <div class="admin-stat"><div class="n" id="adminStatReports">0</div><div class="l">بلاغات بانتظار المراجعة</div></div>
+    <div class="adm-tabs"><button type="button" data-tab="review" onclick="admTab('review')">المراجعة<b id=admBadge></b></button><button type="button" data-tab="mods" onclick="admTab('mods')">المودات</button><button type="button" data-tab="users" onclick="admTab('users')">الحسابات</button><button type="button" data-tab="stats" onclick="admTab('stats')">الإحصائيات</button></div>
+    <div class="adm-pane on" data-pane="review">
+      <div id="admEmpty" class="adm-empty">ما في شي ناطر مراجعتك 🎉</div>
+      <div><h3 class="adm-h">مودات بانتظار المراجعة</h3><div id="adminPendingModsList"></div></div>
+      <div><h3 class="adm-h">بلاغات</h3><div id="adminReportsTable"></div></div>
+      <div><h3 class="adm-h">حسابات بانتظار الموافقة</h3><div id="adminPendingAccountsTable"></div></div>
     </div>
-    <div id="adminWeekly" style="margin-bottom:20px"></div>
-    <button class="mc-btn primary" style="margin-top:6px;" onclick="downloadBackup()"><i data-lucide="database-backup" class="icon-sm"></i> تنزيل نسخة احتياطية من البيانات</button>
-
-    <h3 style="font-size:15px;color:var(--green-light);margin-top:34px;">بلاغات بانتظار المراجعة</h3>
-    <table class="admin-table">
-      <thead><tr><th>المود المبلّغ عنه</th><th>السبب</th><th>إجراءات</th></tr></thead>
-      <tbody id="adminReportsTable"></tbody>
-    </table>
-    <h3 style="font-size:15px;color:var(--green-light);">حسابات بانتظار الموافقة</h3>
-    <table class="admin-table">
-      <thead><tr><th>اسم المستخدم</th><th>إجراءات</th></tr></thead>
-      <tbody id="adminPendingAccountsTable"></tbody>
-    </table>
-    <h3 style="font-size:15px;color:var(--green-light);margin-top:34px;">مودات بانتظار المراجعة</h3>
-    <div class="admin-list-pager" id="adminPendingModsList"></div>
-    <div class="admin-list-nav">
-      <button type="button" class="mc-btn pager-arrow" onclick="pagerNav('adminPendingModsList','adminPendingModsDots',-1)" title="السابق"><i data-lucide="chevron-right" class="icon-sm"></i></button>
-      <div class="admin-list-dots" id="adminPendingModsDots"></div>
-      <button type="button" class="mc-btn pager-arrow" onclick="pagerNav('adminPendingModsList','adminPendingModsDots',1)" title="التالي"><i data-lucide="chevron-left" class="icon-sm"></i></button>
+    <div class="adm-pane" data-pane="mods"><input class="adm-search" type="search" placeholder="ابحث باسم المود أو صاحبه" oninput="admSearch('mods',this.value)"><div id="adminAllModsList"></div></div>
+    <div class="adm-pane" data-pane="users"><input class="adm-search" type="search" placeholder="ابحث عن حساب" oninput="admSearch('users',this.value)"><div id="adminUsersList"></div></div>
+    <div class="adm-pane" data-pane="stats">
+      <div class="admin-stats"><div class="admin-stat"><div class="n" id="adminStatTotal">0</div><div class="l">إجمالي المودات المنشورة</div></div><div class="admin-stat"><div class="n" id="adminStatPending">0</div><div class="l">بانتظار الموافقة</div></div><div class="admin-stat"><div class="n" id="adminStatUsers">0</div><div class="l">الحسابات المسجّلة</div></div><div class="admin-stat"><div class="n" id="adminStatDownloads">0</div><div class="l">إجمالي التحميلات</div></div><div class="admin-stat"><div class="n" id="adminStatReports">0</div><div class="l">بلاغات بانتظار المراجعة</div></div></div>
+      <div id="adminWeekly" style="margin-bottom:20px"></div>
+      <button class="mc-btn primary" onclick="downloadBackup()"><i data-lucide="database-backup" class="icon-sm"></i> تنزيل نسخة احتياطية من البيانات</button>
     </div>
-    <h3 style="font-size:15px;color:var(--green-light);margin-top:34px;">كل المودات المنشورة (حذف كامل)</h3>
-    <div class="admin-list-pager" id="adminAllModsList"></div>
-    <div class="admin-list-nav">
-      <button type="button" class="mc-btn pager-arrow" onclick="pagerNav('adminAllModsList','adminAllModsDots',-1)" title="السابق"><i data-lucide="chevron-right" class="icon-sm"></i></button>
-      <div class="admin-list-dots" id="adminAllModsDots"></div>
-      <button type="button" class="mc-btn pager-arrow" onclick="pagerNav('adminAllModsList','adminAllModsDots',1)" title="التالي"><i data-lucide="chevron-left" class="icon-sm"></i></button>
-    </div>
-    <h3 style="font-size:15px;color:var(--green-light);margin-top:34px;">الحسابات المسجّلة فعليًا</h3>
-    <p style="color:var(--muted);font-size:13px;margin-top:-6px;">حذف الحساب يحذف مودّاته كلها معه (المرتبطة به) — لا يمكن التراجع.</p>
-    <div class="admin-list-pager" id="adminUsersList"></div>
-    <div class="admin-list-dots" id="adminUsersDots"></div>
   </section>
 
   <!-- ============ DOWNLOAD HISTORY (محلي على هذا الجهاز) ============ -->
@@ -4100,40 +4100,6 @@ async function submitMod(e){
 }
 
 /* ============ ADMIN (protected by real role, enforced by the database) ============ */
-function paginateAdminList(listElId, dotsElId, items, rowHtmlFn, emptyText){
-  const listEl = document.getElementById(listElId);
-  const dotsEl = document.getElementById(dotsElId);
-  if(!items.length){
-    listEl.innerHTML = `<div class="admin-list-page"><div style="text-align:center;color:var(--muted);padding:20px;">${emptyText}</div></div>`;
-    dotsEl.innerHTML = '';
-    return;
-  }
-  const pages = [];
-  for(let i=0;i<items.length;i+=5) pages.push(items.slice(i,i+5));
-  listEl.innerHTML = pages.map(page=>`<div class="admin-list-page">${page.map(rowHtmlFn).join('')}</div>`).join('');
-  dotsEl.innerHTML = pages.length>1 ? pages.map((_,i)=>`<span class="${i===0?'active':''}"></span>`).join('') : '';
-  listEl.scrollLeft = 0;
-  if(!listEl.dataset.pagerBound){
-    listEl.addEventListener('scroll', ()=>{
-      const total = dotsEl.children.length;
-      if(!total) return;
-      const idx = Math.min(total-1, Math.round(Math.abs(listEl.scrollLeft) / listEl.clientWidth));
-      [...dotsEl.children].forEach((d,i)=>d.classList.toggle('active', i===idx));
-    });
-    listEl.dataset.pagerBound = '1';
-  }
-}
-function pagerNav(listElId, dotsElId, dir){
-  const listEl = document.getElementById(listElId);
-  const dotsEl = document.getElementById(dotsElId);
-  const total = dotsEl.children.length;
-  if(!total) return;
-  const rtl = document.documentElement.dir === 'rtl';
-  const sign = rtl ? -1 : 1;
-  const cur = Math.min(total-1, Math.round(Math.abs(listEl.scrollLeft) / listEl.clientWidth));
-  const next = Math.min(total-1, Math.max(0, cur + dir));
-  listEl.scrollTo({ left: sign*next*listEl.clientWidth, behavior:'smooth' });
-}
 async function renderWeeklyTop(){
   const box = document.getElementById('adminWeekly');
   const { data, error } = await sb.rpc('admin_weekly_top');
@@ -4143,104 +4109,104 @@ async function renderWeeklyTop(){
     : '<p style="color:var(--muted)">ما في بيانات لسا</p>');
   box.innerHTML = list('الأكثر تحميلاً هالأسبوع', data.downloads) + list('الأكثر مشاهدة هالأسبوع', data.views);
 }
+const ADM = { q:{mods:'',users:''}, n:{mods:10,users:10}, users:[], wallets:{}, count:{mods:0,reports:0,accounts:0} };
+function admTab(k){
+  document.querySelectorAll('.adm-tabs button').forEach(b=>b.classList.toggle('on', b.dataset.tab===k));
+  document.querySelectorAll('.adm-pane').forEach(p=>p.classList.toggle('on', p.dataset.pane===k));
+}
+function admSearch(k,v){ ADM.q[k]=v.trim().toLowerCase(); ADM.n[k]=10; k==='mods' ? admMods() : admUsers(); refreshIcons(); }
+function admMore(k){ ADM.n[k]+=10; k==='mods' ? admMods() : admUsers(); refreshIcons(); }
+function admList(id,k,items,fn,empty){
+  document.getElementById(id).innerHTML = (items.slice(0,ADM.n[k]).map(fn).join('') || `<div class="adm-empty">${empty}</div>`)
+    + (items.length>ADM.n[k] ? `<button class="mc-btn adm-more" onclick="admMore('${k}')">${ss('عرض المزيد')}</button>` : '');
+}
+function admCount(k,n){
+  ADM.count[k]=n;
+  const t = ADM.count.mods+ADM.count.reports+ADM.count.accounts;
+  document.getElementById('admBadge').textContent = t || '';
+  document.getElementById('admEmpty').style.display = t ? 'none' : 'block';
+  const id = {mods:'adminPendingModsList',reports:'adminReportsTable',accounts:'adminPendingAccountsTable'}[k];
+  document.getElementById(id).parentElement.style.display = n ? '' : 'none';
+}
+function admModCard(m, buttons){
+  return `<div class="adm-card"><div class="adm-top" onclick="admPreview(${m.id})">
+    <div class="adm-img">${mediaThumbHtml(m) || '<i data-lucide="package"></i>'}</div>
+    <div><b>${escapeHtml(m.name)}</b><div class="adm-sub">${escapeHtml(m.author)} · ${escapeHtml(m.cat||'-')}</div><div class="adm-sub">${formatModDate(m.createdAt)||''}</div></div>
+  </div><div class="adm-btns">${buttons}</div></div>`;
+}
+function admPendingButtons(id){
+  return `<button class="mc-btn primary" onclick="admClose();approveMod(${id})"><i data-lucide="check" class="icon-sm"></i> ${ss('قبول')}</button><button class="mc-btn danger" onclick="admClose();rejectMod(${id})"><i data-lucide="trash-2" class="icon-sm"></i> ${ss('حذف')}</button>`;
+}
+function admDeleteButton(id){ return `<button class="mc-btn danger" onclick="admClose();deleteModAdmin(${id})"><i data-lucide="trash-2" class="icon-sm"></i> ${ss('حذف')}</button>`; }
+function admClose(){ document.querySelector('.adm-sheet')?.remove(); }
+function admSheet(inner){
+  admClose();
+  const o = document.createElement('div'); o.className='adm-sheet';
+  o.innerHTML = `<div>${inner}<div class="adm-btns"><button class="mc-btn" onclick="admClose()">${ss('إغلاق')}</button></div></div>`;
+  o.onclick = e=>{ if(e.target===o) admClose(); };
+  document.body.appendChild(o); refreshIcons();
+}
+function admPreview(id){
+  const m = MODS.find(x=>x.id===id); if(!m) return;
+  const shots = (m.images||[]).map(u=> isVideoUrl(u) ? `<video src="${safeSrc(u)}" controls playsinline preload="metadata"></video>` : `<img src="${safeSrc(u)}">`).join('');
+  admSheet(`<h3>${escapeHtml(m.name)}</h3><div class="adm-sub">${escapeHtml(m.author)} · ${escapeHtml(m.cat||'-')} · ${escapeHtml(String(m.version||''))} · ${escapeHtml(String(m.mcVersion||''))}</div>
+    <div class="adm-shots">${shots}</div><p class="adm-desc">${escapeHtml(m.desc||'')}</p><div class="adm-sub">${escapeHtml(m.fileName||'')}</div>
+    <div class="adm-btns"><button class="mc-btn" onclick="admClose();openMod(${m.id})">${ss('صفحة المود الكاملة (للتحميل والفحص)')}</button></div>
+    <div class="adm-btns">${m.status==='pending' ? admPendingButtons(m.id) : admDeleteButton(m.id)}</div>`);
+}
+function admMods(){
+  const q = ADM.q.mods;
+  const items = MODS.filter(m=>m.status==='published' && (m.name+' '+m.author).toLowerCase().includes(q));
+  admList('adminAllModsList','mods',items, m=>admModCard(m, admDeleteButton(m.id)), ss('لا توجد مودات'));
+}
+function admUsers(){
+  const items = ADM.users.filter(u=>String(u.username||'').toLowerCase().includes(ADM.q.users));
+  admList('adminUsersList','users',items, u=>`<div class="adm-card"><div class="adm-top" onclick="admUser('${u.id}')">
+    <div class="adm-img">${u.avatar_url ? `<img src="${safeSrc(u.avatar_url)}">` : '<i data-lucide="user"></i>'}</div>
+    <div><b>${escapeHtml(u.username)}</b>${verifiedBadge(u.verified)}<div class="adm-sub">${escapeHtml(u.role)} · ${MODS.filter(m=>m.authorId===u.id).length} ${ss('مودات')} · ${ADM.wallets[u.id]||0} ${ss(COIN_NAME)}</div></div>
+    <b>⋯</b></div></div>`, ss('لا يوجد حسابات'));
+}
+function admUser(id){
+  const u = ADM.users.find(x=>x.id===id); if(!u) return;
+  const self = currentUser && currentUser.id===id;
+  const btn = (cls,act,label)=>`<div class="adm-btns"><button class="mc-btn ${cls}" data-uname="${escapeHtml(u.username)}" onclick="admClose();${act}">${label}</button></div>`;
+  admSheet(`<h3>${escapeHtml(u.username)}</h3>`
+    + btn('', `viewUserProfile('${id}')`, ss('عرض الملف الشخصي'))
+    + btn('', `adminGrantCoins('${id}',this.dataset.uname)`, ss('إضافة رصيد'))
+    + (self ? '' : btn('primary', `setUserVerified('${id}',${!u.verified})`, u.verified ? ss('إلغاء التوثيق') : ss('توثيق'))
+      + btn('danger', `deleteUserAccount('${id}',this.dataset.uname)`, ss('حذف الحساب وكل مودّاته'))));
+}
 function renderAdmin(){
   renderWeeklyTop();
+  if(!document.querySelector('.adm-tabs button.on')) admTab('review');
+  document.querySelector('.adm-tabs').style.top = document.querySelector('header.site').offsetHeight + 'px';
   const pending = MODS.filter(m=>m.status==='pending');
   const published = MODS.filter(m=>m.status==='published');
-
-  paginateAdminList('adminPendingModsList', 'adminPendingModsDots', pending, m=>{
-    const thumb = mediaThumbHtml(m) || `<i data-lucide="package" class="icon-sm"></i>`;
-    return `<div class="admin-row" onclick="openMod(${m.id})">
-      <div class="admin-row-thumb">${thumb}</div>
-      <div class="admin-row-info">
-        <div class="admin-row-sub">${escapeHtml(m.author)}</div>
-        <div class="admin-row-sub">${escapeHtml(m.cat||'-')}</div>
-        <div class="admin-row-name">${escapeHtml(m.name)}</div>
-      </div>
-      <div class="row-actions" onclick="event.stopPropagation()">
-        <button class="mc-btn primary" onclick="approveMod(${m.id})"><i data-lucide="check" class="icon-sm"></i> ${ss('موافقة')}</button>
-        <button class="mc-btn danger" onclick="rejectMod(${m.id})"><i data-lucide="x" class="icon-sm"></i> ${ss('حذف')}</button>
-      </div>
-    </div>`;
-  }, ss('لا توجد مودات بانتظار المراجعة 🎉'));
-
-  paginateAdminList('adminAllModsList', 'adminAllModsDots', published, m=>{
-    const thumb = mediaThumbHtml(m) || `<i data-lucide="package" class="icon-sm"></i>`;
-    const dateStr = formatModDate(m.createdAt);
-    return `<div class="admin-row" onclick="openMod(${m.id})">
-      <div class="admin-row-thumb">${thumb}</div>
-      <div class="admin-row-info">
-        <div class="admin-row-sub">${escapeHtml(m.author)}</div>
-        ${dateStr ? `<div class="admin-row-sub">${dateStr}</div>` : ''}
-        <div class="admin-row-name">${escapeHtml(m.name)}</div>
-      </div>
-      <div class="row-actions" onclick="event.stopPropagation()">
-        <button class="mc-btn danger" onclick="deleteModAdmin(${m.id})"><i data-lucide="trash-2" class="icon-sm"></i> ${ss('حذف')}</button>
-      </div>
-    </div>`;
-  }, ss('لا توجد مودات منشورة'));
-
-  Promise.all([sb.from('profiles').select('*'), sb.from('wallets').select('user_id,balance')]).then(([{data, error}, walletRes])=>{
-    const walletMap = {}; ((walletRes && walletRes.data) || []).forEach(w=>{ walletMap[w.user_id] = w.balance; });
-    if(error){ document.getElementById('adminUsersList').innerHTML = ''; document.getElementById('adminPendingAccountsTable').innerHTML = ''; return; }
-
-    const pendingAccounts = data.filter(u=>!u.approved);
-    document.getElementById('adminPendingAccountsTable').innerHTML = pendingAccounts.map(u=>`
-      <tr>
-        <td data-label="${ss('اسم المستخدم')}">${escapeHtml(u.username)}</td>
-        <td class="row-actions"><button class="mc-btn primary" onclick="approveAccount('${u.id}')"><i data-lucide="check" class="icon-sm"></i> ${ss('موافقة')}</button></td>
-      </tr>`).join('') || '<tr><td colspan="2" style="text-align:center;color:var(--muted);">'+ss('لا توجد حسابات بانتظار الموافقة 🎉')+'</td></tr>';
-
-    paginateAdminList('adminUsersList', 'adminUsersDots', data, u=>{
-      const count = MODS.filter(m=>m.authorId===u.id).length;
-      const isSelf = currentUser && currentUser.id===u.id;
-      const verifyBtn = isSelf ? '' : (u.verified
-        ? `<button class="mc-btn" onclick="setUserVerified('${u.id}', false)"><i data-lucide="badge-x" class="icon-sm"></i> ${ss('إلغاء التوثيق')}</button>`
-        : `<button class="mc-btn primary" onclick="setUserVerified('${u.id}', true)"><i data-lucide="badge-check" class="icon-sm"></i> ${ss('توثيق')}</button>`);
-      const avatar = u.avatar_url ? `<img src="${safeSrc(u.avatar_url)}">` : `<i data-lucide="user" class="icon-sm"></i>`;
-      return `<div class="admin-row" onclick="viewUserProfile('${u.id}')">
-        <div class="admin-row-thumb round">${avatar}</div>
-        <div class="admin-row-info">
-          <div class="admin-row-name">${escapeHtml(u.username)}${verifiedBadge(u.verified)}</div>
-          <div class="admin-row-sub">${escapeHtml(u.role)}</div>
-          <div class="admin-row-sub">${count} ${ss('مودات منشورة')}</div>
-          <div class="admin-row-sub" style="color:var(--gold);">${walletMap[u.id] || 0} ${ss(COIN_NAME)}</div>
-        </div>
-        <div class="row-actions" onclick="event.stopPropagation()">
-          <button class="mc-btn" data-uname="${escapeHtml(u.username)}" onclick="adminGrantCoins('${u.id}', this.dataset.uname)"><span class="coin-ico" aria-hidden="true"></span> ${ss('رصيد')}</button>
-          ${verifyBtn}${isSelf ? '' : `<button class="mc-btn danger" data-uname="${escapeHtml(u.username)}" onclick="deleteUserAccount('${u.id}', this.dataset.uname)"><i data-lucide="user-x" class="icon-sm"></i> ${ss('حذف')}</button>`}
-        </div>
-      </div>`;
-    }, ss('لا يوجد حسابات مسجّلة بعد'));
-    document.getElementById('adminStatUsers').textContent = data.length;
-    refreshIcons();
-  });
-
+  document.getElementById('adminPendingModsList').innerHTML = pending.map(m=>admModCard(m, admPendingButtons(m.id))).join('');
+  admCount('mods', pending.length);
+  admMods();
   document.getElementById('adminStatTotal').textContent = published.length;
   document.getElementById('adminStatPending').textContent = pending.length;
   document.getElementById('adminStatDownloads').textContent = formatCount(published.reduce((s,m)=>s+(m.downloads||0),0));
 
-  
-
-  sb.from('reports').select('*').eq('status','pending').order('created_at',{ascending:false}).then(({data, error})=>{
-    if(error){
-      // table not created yet on this Supabase project — hide gracefully instead of breaking the page
-      document.getElementById('adminReportsTable').innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--muted);">'+ss('لا توجد بلاغات 🎉')+'</td></tr>';
-      document.getElementById('adminStatReports').textContent = 0;
-      return;
-    }
-    document.getElementById('adminReportsTable').innerHTML = data.map(r=>`
-      <tr>
-        <td data-label="${ss('المود المبلّغ عنه')}">${escapeHtml(r.mod_name)}</td>
-        <td data-label="${ss('السبب')}">${escapeHtml(r.reason)}</td>
-        <td class="row-actions">
-          <button class="mc-btn" onclick="dismissReport(${r.id})"><i data-lucide="x" class="icon-sm"></i> ${ss('تجاهل البلاغ')}</button>
-          <button class="mc-btn danger" onclick="rejectMod(${r.mod_id})"><i data-lucide="trash-2" class="icon-sm"></i> ${ss('حذف المود')}</button>
-        </td></tr>`).join('') || '<tr><td colspan="3" style="text-align:center;color:var(--muted);">'+ss('لا توجد بلاغات 🎉')+'</td></tr>';
-    document.getElementById('adminStatReports').textContent = data.length;
-    refreshIcons();
+  Promise.all([sb.from('profiles').select('*'), sb.from('wallets').select('user_id,balance')]).then(([{data, error}, w])=>{
+    if(error){ showToast('⚠️ '+error.message); return; }
+    ADM.users = data; ADM.wallets = {};
+    ((w && w.data) || []).forEach(x=>{ ADM.wallets[x.user_id] = x.balance; });
+    const waiting = data.filter(u=>!u.approved);
+    document.getElementById('adminPendingAccountsTable').innerHTML = waiting.map(u=>`<div class="adm-card"><b>${escapeHtml(u.username)}</b><div class="adm-btns"><button class="mc-btn primary" onclick="approveAccount('${u.id}')"><i data-lucide="check" class="icon-sm"></i> ${ss('موافقة')}</button></div></div>`).join('');
+    admCount('accounts', waiting.length);
+    document.getElementById('adminStatUsers').textContent = data.length;
+    admUsers(); refreshIcons();
   });
 
+  sb.from('reports').select('*').eq('status','pending').order('created_at',{ascending:false}).then(({data, error})=>{
+    const rows = error ? [] : data;
+    document.getElementById('adminReportsTable').innerHTML = rows.map(r=>`<div class="adm-card"><div class="adm-top" onclick="admPreview(${r.mod_id})"><div><b>${escapeHtml(r.mod_name)}</b><div class="adm-sub">${escapeHtml(r.reason)}</div></div></div><div class="adm-btns"><button class="mc-btn" onclick="dismissReport(${r.id})">${ss('تجاهل البلاغ')}</button><button class="mc-btn danger" onclick="rejectMod(${r.mod_id})">${ss('حذف المود')}</button></div></div>`).join('');
+    admCount('reports', rows.length);
+    document.getElementById('adminStatReports').textContent = rows.length;
+    refreshIcons();
+  });
   refreshIcons();
 }
 async function dismissReport(reportId){
@@ -4322,6 +4288,7 @@ async function approveMod(id){
 }
 async function rejectMod(id){
   const m = MODS.find(x=>x.id===id);
+  if(!await mcConfirm(ssf('حذف \"{0}\" نهائيًا لكل الزوار؟', m ? m.name : ''))) return;
   const { error } = await deleteModViaFunction(id);
   if(error){ showToast('⚠️ '+error.message); return; }
   await refreshMods();
