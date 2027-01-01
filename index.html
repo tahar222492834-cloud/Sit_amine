@@ -4380,8 +4380,8 @@ function playXpBar(){
       const now=Date.now();
       if(document.visibilityState==='visible') shown+=Math.min(now-last,100);
       last=now;
-      showProgress(Math.min(1,shown/8000),'جاري التحميل');
-      if(shown>=8000){ clearInterval(t); setTimeout(done,250); }
+      showProgress(Math.min(1,shown/1200),'جاري التحميل');
+      if(shown>=1200){ clearInterval(t); setTimeout(done,250); }
     },60);
   });
 }
