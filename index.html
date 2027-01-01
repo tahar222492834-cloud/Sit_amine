@@ -792,6 +792,10 @@ html[dir="ltr"] .pager-arrow svg{transform:scaleX(-1);}
 #adminUsersList .adm-btns .adm-gold{background:var(--gold);color:#1c1c1e;}
 .adm-coins{color:var(--gold);font-weight:800;font-size:14px;}
 
+.adm-desc{line-height:1.8;margin:10px 0;}
+.adm-desc img{max-width:100%;height:auto;border-radius:8px;}
+.adm-desc a{color:var(--green-light);}
+
 /* ================= PAGES ================= */
 .page{display:none;}
 .page.active{display:block;animation:fadein .18s ease;}
@@ -3137,7 +3141,8 @@ addEventListener('resize', ()=>drawBrokenPaper());
     ['#fmtList.open', ()=>document.getElementById('fmtFab').click()],
     ['.modal-card.open', el=>{ const x=el.querySelector('.modal-close'); if(x) x.click(); }],
     ['.search-filters-panel.open', el=>el.classList.remove('open')],
-    ['.sheet.open', ()=>toggleSheet()]
+    ['.sheet.open', ()=>toggleSheet()],
+    ['.adm-sheet', ()=>admClose()]
   ];
   const top=()=>{ for(const [q,fn] of closers){ const el=document.querySelector(q); if(el) return [el,fn]; } return null; };
   let pushed=false, skip=false;
@@ -4193,7 +4198,7 @@ function admPreview(id){
   const m = MODS.find(x=>x.id===id); if(!m) return;
   const shots = (m.images||[]).map(u=> isVideoUrl(u) ? `<video src="${safeSrc(u)}" controls playsinline preload="metadata"></video>` : `<img src="${safeSrc(u)}">`).join('');
   admSheet(`<h3>${escapeHtml(m.name)}</h3><div class="adm-sub">${escapeHtml(m.author)} · ${escapeHtml(m.cat||'-')} · ${escapeHtml(String(m.version||''))} · ${escapeHtml(String(m.mcVersion||''))}</div>
-    <div class="adm-shots">${shots}</div><p class="adm-desc">${escapeHtml(m.desc||'')}</p><div class="adm-sub">${escapeHtml(m.fileName||'')}</div>
+    <div class="adm-shots">${shots}</div><div class="adm-desc">${sanitizeDescHtml(m.desc||'')}</div><div class="adm-sub">${escapeHtml(m.fileName||'')}</div>
     <div class="adm-btns"><button class="mc-btn" onclick="admClose();openMod(${m.id})">${ss('صفحة المود الكاملة (للتحميل والفحص)')}</button></div>
     <div class="adm-btns">${m.status==='pending' ? admPendingButtons(m.id) : admDeleteButton(m.id)}</div>`);
 }
