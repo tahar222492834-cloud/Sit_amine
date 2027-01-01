@@ -3311,7 +3311,6 @@ function isDirectFileUrl(url){
 // تحميل المود المدفوع: التذكرة تُستعمل مرة وحدة، والـ Worker يمرر الملف بدون ما يظهر الرابط الأصلي
 function startWorkerDownload(token){
   const url = DOWNLOAD_WORKER_URL + '/?t=' + encodeURIComponent(token);
-  if(inInstalledApp()){ openOutside(url); return; }
   const f = document.createElement('iframe');
   f.style.display = 'none';
   f.src = url;
@@ -3332,7 +3331,6 @@ async function deliverFile(url, fileName){
   }
   if(isExternalUrl(url)){
     if(!isSafeUrl(url)){ showToast(ss('⚠️ رابط التحميل غير صالح')); return false; }
-    if(isDirectFileUrl(url) && inInstalledApp()){ openOutside(url); return true; }
     if(isDirectFileUrl(url)){
       // رابط ملف مباشر: يبدأ التحميل مباشرة بدون ما يترك المستخدم الموقع
       const f = document.createElement('iframe');
@@ -4394,7 +4392,9 @@ function showProgress(p, label){
   const pct = Math.min(100, Math.round(p*100));
   el.firstChild.textContent = (label==='جاري التحميل' && currentMod) ? ss('📦 جاري تحميل ')+currentMod.name+ss(' ...') : ss(label);
   document.getElementById('toast').style.display='none';
-  drawXpBar(el.lastChild.getContext('2d'), pct);
+  const words = label==='جاري التحميل';
+  el.lastChild.style.display = words ? 'none' : 'block';
+  if(!words) drawXpBar(el.lastChild.getContext('2d'), pct);
 }
 async function uploadWithProgress(bucket, path, file, onSent){
   const { data: { session } } = await sb.auth.getSession();
